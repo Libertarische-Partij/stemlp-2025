@@ -3,7 +3,7 @@ Theme Name:   StemLP 2025
 Description:  Child thema van Twenty Twenty-Five voor de Libertaire Partij. Neemt de huisstijl van het oude StemLP-thema over (kleuren, Raleway, harde schaduwen, hoofdletterkoppen). Werkt samen met de plugin LP Core.
 Author:       Libertaire Partij
 Template:     twentytwentyfive
-Version:      1.12.1
+Version:      1.12.2
 Update URI:   https://github.com/Libertarische-Partij/stemlp-2025
 Requires at least: 6.7
 Requires PHP: 8.1
@@ -1351,7 +1351,7 @@ mark.lp-hl { background: rgba(246, 146, 26, .28); color: inherit; padding: 0 .1e
    Overal Raleway, zoals de rest van de site; LP-kaarten voor gegevens en locatie. */
 #tribe-events-pg-template { max-width: 980px; margin: 0 auto; padding: 56px 24px 80px; box-sizing: border-box; }
 #tribe-events-pg-template,
-#tribe-events-pg-template :is(h1, h2, h3, h4, p, li, a, span, strong, em, dt, dd, div, button, label, time, abbr) { font-family: Raleway, Arial, sans-serif !important; }
+#tribe-events-pg-template :is(h1, h2, h3, h4, p, li, a, span, strong, em, dt, dd, div, button, label, time, abbr):not([class*="icon"]):not([class*="dashicons"]) { font-family: Raleway, Arial, sans-serif !important; }
 .single-tribe_events #tribe-events-content.tribe-events-single { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 30px; row-gap: 0; }
 .single-tribe_events #tribe-events-content > * { grid-column: 1 / -1; min-width: 0; }
 .single-tribe_events #tribe-events-content > .type-tribe_events { display: contents; }
