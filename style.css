@@ -1550,5 +1550,5 @@ mark.lp-hl { background: rgba(246, 146, 26, .28); color: inherit; padding: 0 .1e
 	position: absolute !important; width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important;
 	overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important; border: 0 !important;
 }
-.skip-link.screen-reader-text:focus { position: fixed !important; }
+.skip-link.screen-reader-text:focus { position: fixed !important; top: calc(var(--wp-admin--admin-bar--height, 0px) + 8px) !important; }
 main[tabindex="-1"]:focus { outline: none; }
