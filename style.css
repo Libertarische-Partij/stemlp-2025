@@ -3,7 +3,7 @@ Theme Name:   StemLP 2025
 Description:  Child thema van Twenty Twenty-Five voor de Libertaire Partij. Neemt de huisstijl van het oude StemLP-thema over (kleuren, Raleway, harde schaduwen, hoofdletterkoppen). Werkt samen met de plugin LP Core.
 Author:       Libertaire Partij
 Template:     twentytwentyfive
-Version:      1.12.7
+Version:      1.12.8
 Update URI:   https://github.com/Libertarische-Partij/stemlp-2025
 Requires at least: 6.7
 Requires PHP: 8.1
@@ -973,38 +973,33 @@ input[type="submit"], input[type="button"], button.gform_button, .gform_wrapper 
 	.lp-footer .wp-block-columns { gap: 2rem; }
 }
 
-/* Documentkaarten (bv. Financiën): bestandsblok zonder voorbeeld als nette downloadregel onderaan de kaart */
+/* Bestandsblok (documentnaam + knop "Downloaden"), overal op de site:
+   naam links in maat M, knop er recht naast; past het niet (mobiel, smalle kaart), dan komt de knop
+   onder de naam, links uitgelijnd. */
+.wp-block-file { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: .75rem 1.25rem; }
+.wp-block-file > a:not(.wp-block-file__button) {
+	flex: 1 1 14rem; min-width: 0;
+	color: var(--wp--preset--color--accent-3);
+	font-size: var(--wp--preset--font-size--medium, 1.125rem); font-weight: 600; line-height: 1.4;
+	text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere;
+}
+.wp-block-file > a:not(.wp-block-file__button):hover { text-decoration-thickness: 2px; }
+.wp-block-file .wp-block-file__button { flex: 0 0 auto; align-self: center; margin: 0 !important; white-space: nowrap; }
+.wp-block-file .wp-block-file__embed { flex: 1 1 100%; order: 3; }
+@media (max-width: 600px) {
+	.wp-block-file { flex-direction: column; align-items: flex-start; }
+	.wp-block-file > a:not(.wp-block-file__button) { flex: 0 1 auto; }
+	.wp-block-file .wp-block-file__button { align-self: flex-start; }
+}
+
+/* Documentkaarten (bv. Financiën): de downloadregel onderaan de kaart, met PDF-label */
 .lp-doc-card { display: flex; flex-direction: column; }
-.lp-doc-card .wp-block-file {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: space-between;
-	gap: .75rem 1.25rem;
-	margin-top: auto !important;
-	padding-top: 1rem;
-	border-top: 1px solid #e3e3e3;
-}
-.lp-doc-card .wp-block-file > a:not(.wp-block-file__button) {
-	flex: 1 1 12rem;
-	font-size: .9rem;
-	color: var(--wp--preset--color--contrast);
-	text-decoration: none;
-	overflow-wrap: anywhere;
-}
+.lp-doc-card .wp-block-file { margin-top: auto !important; padding-top: 1rem; border-top: 1px solid #e3e3e3; }
 .lp-doc-card .wp-block-file > a:not(.wp-block-file__button)::before {
-	content: "PDF";
-	display: inline-block;
-	margin-right: .6rem;
-	padding: .2rem .45rem;
-	background: var(--wp--preset--color--accent-1);
-	color: #fff;
-	font-size: .7rem;
-	font-weight: 900;
-	letter-spacing: .06em;
-	vertical-align: .1em;
+	content: "PDF"; display: inline-block; margin-right: .6rem; padding: .2rem .45rem;
+	background: var(--wp--preset--color--accent-1); color: var(--wp--preset--color--accent-3);
+	font-size: .7rem; font-weight: 900; letter-spacing: .06em; text-decoration: none; vertical-align: .15em;
 }
-.lp-doc-card .wp-block-file__button { margin: 0 !important; }
 
 /* Formulierpagina's (Word lid, Doneer, Opzeggen, ...): kolommen met formulier en LP kader */
 .lp-form-cols { gap: 30px; }
