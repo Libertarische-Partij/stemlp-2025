@@ -1588,3 +1588,27 @@ h2.lp-intro__lead { text-transform: none !important; letter-spacing: -0.1px; }
 	a:not(.wp-element-button):not(.wp-block-button__link) {
 	color: #005ea8;
 }
+
+/* ==== Blokeditor: tussenkoppen herkenbaar maken ===============================================
+   In de editor staan koppen niet in .lp-doc, waardoor een h2 even groot was als de titel en een h3
+   nauwelijks verschilde van vetgedrukte tekst. Alleen in de editor (.editor-styles-wrapper):
+   opmaak zoals op de site plus een klein label met het niveau (H2, H3, ...) in de kantlijn. */
+.editor-styles-wrapper .is-root-container > :is(h2, h3, h4, h5, h6).wp-block-heading { position: relative; color: var(--wp--preset--color--accent-3); }
+.editor-styles-wrapper .is-root-container > h2.wp-block-heading { margin-top: 3rem; padding-left: 18px; font-size: clamp(1.35rem, 1.1rem + .9vw, 1.75rem) !important; line-height: 1.2; }
+.editor-styles-wrapper .is-root-container > h3.wp-block-heading { margin-top: 2rem; padding-left: 14px; font-size: 1.2rem !important; line-height: 1.3; }
+.editor-styles-wrapper .is-root-container > :is(h4, h5, h6).wp-block-heading { margin-top: 1.5rem; padding-left: 12px; font-size: 1.05rem !important; }
+.editor-styles-wrapper .is-root-container > :is(h2, h3, h4, h5, h6).wp-block-heading::before {
+	content: ""; position: absolute; top: .12em; bottom: .12em; left: 0; width: 6px; background: var(--wp--preset--color--accent-1);
+}
+.editor-styles-wrapper .is-root-container > :is(h3, h4, h5, h6).wp-block-heading::before { width: 4px; opacity: .7; }
+.editor-styles-wrapper .is-root-container > :is(h2, h3, h4, h5, h6).wp-block-heading::after {
+	position: absolute; top: .2em; right: calc(100% + 10px); width: max-content; padding: 1px 5px; border: 1px solid #c3c4c7; border-radius: 2px;
+	background: #fff; color: #50575e; font: 600 11px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	letter-spacing: 0; text-transform: none; white-space: nowrap; pointer-events: none;
+}
+.editor-styles-wrapper .is-root-container > h2.wp-block-heading::after { content: "H2"; }
+.editor-styles-wrapper .is-root-container > h3.wp-block-heading::after { content: "H3"; }
+.editor-styles-wrapper .is-root-container > h4.wp-block-heading::after { content: "H4"; }
+.editor-styles-wrapper .is-root-container > h5.wp-block-heading::after { content: "H5"; }
+.editor-styles-wrapper .is-root-container > h6.wp-block-heading::after { content: "H6"; }
+
