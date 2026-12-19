@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const STEMLP2025_VERSION = '1.10.0';
+const STEMLP2025_VERSION = '1.10.1';
 
 require_once __DIR__ . '/includes/github-updater.php'; // Updates via GitHub-releases.
 

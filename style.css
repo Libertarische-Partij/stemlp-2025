@@ -3,7 +3,7 @@ Theme Name:   StemLP 2025
 Description:  Child thema van Twenty Twenty-Five voor de Libertaire Partij. Neemt de huisstijl van het oude StemLP-thema over (kleuren, Raleway, harde schaduwen, hoofdletterkoppen). Werkt samen met de plugin LP Core.
 Author:       Libertaire Partij
 Template:     twentytwentyfive
-Version:      1.10.0
+Version:      1.10.1
 Update URI:   https://github.com/Libertarische-Partij/stemlp-2025
 Requires at least: 6.7
 Requires PHP: 8.1
@@ -432,28 +432,26 @@ button.gform_button:hover,
 /* Paginanummers en het hamburgermenu: kleinere schaduw */
 .lp-primary-nav .wp-block-navigation__responsive-container-open { box-shadow: var(--wp--preset--shadow--lp-hard-small); }
 
-/* ---- Citaten (uit de extra CSS van het oude thema) ------------------------ */
-.wp-block-quote {
-	position: relative;
-	max-width: 600px;
-	margin-inline: auto;
-	padding: 1.5em;
-	font-style: italic;
-	color: var(--wp--preset--color--accent-3);
-	background: var(--wp--preset--color--base);
-	border: 1px solid var(--wp--preset--color--accent-1);
-	text-align: center;
+/* ---- Citaten ----------------------------------------------------------------
+   Standaard (ook bestaande citaten en losse <blockquote> in oude berichten): LP accent,
+   een lichtgrijs vlak met oranje balk links, uitgelijnd op de tekstkolom. */
+.wp-block-quote,
+:where(.wp-block-post-content, .entry-content) > blockquote:not([class]) {
+	position: relative; box-sizing: border-box;
+	max-width: var(--wp--style--global--content-size, 100%); margin-inline: auto !important; margin-block: 2rem !important;
+	padding: 1.25rem 1.5rem 1.25rem 1.75rem; border: 0; text-align: left; font-style: normal;
+	background: var(--wp--preset--color--accent-5); box-shadow: inset 6px 0 0 var(--wp--preset--color--accent-1);
+	color: var(--wp--preset--color--contrast); font-size: 1.1rem; line-height: 1.65;
 }
-.wp-block-quote::before,
-.wp-block-quote::after {
-	content: '"';
-	position: absolute;
-	font-size: 2.5rem;
-	font-weight: 700;
-	color: var(--wp--preset--color--accent-3);
+:where(.wp-block-post-content, .entry-content) > blockquote:not([class]) > p,
+.wp-block-quote > p { margin: 0; }
+:where(.wp-block-post-content, .entry-content) > blockquote:not([class]) > p + p,
+.wp-block-quote > p + p { margin-top: .75em; }
+.wp-block-quote cite, :where(.wp-block-post-content, .entry-content) > blockquote:not([class]) cite {
+	display: block; margin-top: 1rem; color: var(--wp--preset--color--accent-3);
+	font-size: .8rem; font-style: normal; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
 }
-.wp-block-quote::before { top: -10px; left: 10px; }
-.wp-block-quote::after { bottom: -10px; right: 10px; }
+.wp-block-quote cite::before, :where(.wp-block-post-content, .entry-content) > blockquote:not([class]) cite::before { content: "— "; }
 
 /* Knoppen: altijd vet en in hoofdletters */
 .wp-element-button, .wp-block-button__link, .wp-block-file__button, .wp-block-search__button,
@@ -462,18 +460,7 @@ input[type="submit"], input[type="button"], button.gform_button, .gform_wrapper 
 	font-weight: 800 !important; text-transform: uppercase !important;
 }
 
-/* Citaatstijlen om uit te kiezen (Stijlen in de zijbalk). Geen dunne rand: accent met kleur en vlak. */
-.wp-block-quote:is(.is-style-lp-accent, .is-style-lp-uitgelicht, .is-style-lp-groot) {
-	max-width: var(--wp--style--global--content-size, 100%); margin-inline: auto !important; margin-block: 2rem !important; border: 0; text-align: left; font-style: normal; box-sizing: border-box;
-}
-.wp-block-quote:is(.is-style-lp-accent, .is-style-lp-uitgelicht, .is-style-lp-groot)::after { display: none; }
-.wp-block-quote:is(.is-style-lp-accent, .is-style-lp-uitgelicht, .is-style-lp-groot) > p { margin: 0; }
-.wp-block-quote:is(.is-style-lp-accent, .is-style-lp-uitgelicht, .is-style-lp-groot) > p + p { margin-top: .75em; }
-.wp-block-quote:is(.is-style-lp-accent, .is-style-lp-uitgelicht, .is-style-lp-groot) cite {
-	display: block; margin-top: 1rem; font-size: .8rem; font-style: normal; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
-}
-.wp-block-quote:is(.is-style-lp-accent, .is-style-lp-uitgelicht, .is-style-lp-groot) cite::before { content: "— "; }
-
+/* Citaatstijlen om uit te kiezen (Stijlen in de zijbalk). LP accent is gelijk aan de standaard. */
 /* LP accent: lichtgrijs vlak met oranje balk links */
 .wp-block-quote.is-style-lp-accent {
 	padding: 1.25rem 1.5rem 1.25rem 1.75rem; background: var(--wp--preset--color--accent-5);
@@ -489,18 +476,18 @@ input[type="submit"], input[type="button"], button.gform_button, .gform_wrapper 
 	box-shadow: var(--wp--preset--shadow--lp-hard); font-size: 1.15rem; font-weight: 600; line-height: 1.6;
 }
 .wp-block-quote.is-style-lp-uitgelicht::before {
-	content: "\201C"; top: .9rem; left: 1.1rem; font-family: Georgia, serif; font-size: 4.5rem; line-height: 1; color: var(--wp--preset--color--accent-1);
+	content: "\201C"; position: absolute; top: .9rem; left: 1.1rem; font-family: Georgia, serif; font-size: 4.5rem; line-height: 1; color: var(--wp--preset--color--accent-1);
 }
 .wp-block-quote.is-style-lp-uitgelicht a { color: #fff; }
 .wp-block-quote.is-style-lp-uitgelicht cite { color: var(--wp--preset--color--accent-1); }
 
 /* LP groot citaat: grote vette tekst met korte oranje streep erboven, zonder vlak */
 .wp-block-quote.is-style-lp-groot {
-	padding: 1.25rem 0 0; color: var(--wp--preset--color--accent-3);
+	padding: 1.25rem 0 0; background: none; box-shadow: none; color: var(--wp--preset--color--accent-3);
 	font-family: Raleway, Arial, sans-serif; font-size: clamp(1.35rem, 1.1rem + 1vw, 1.8rem); font-weight: 800; line-height: 1.3;
 }
 .wp-block-quote.is-style-lp-groot::before {
-	content: ""; top: 0; left: 0; width: 64px; height: 6px; background: var(--wp--preset--color--accent-1);
+	content: ""; position: absolute; top: 0; left: 0; width: 64px; height: 6px; background: var(--wp--preset--color--accent-1);
 }
 .wp-block-quote.is-style-lp-groot cite { color: var(--wp--preset--color--accent-1); font-size: .85rem; }
 @media (max-width: 600px) {
