@@ -1,0 +1,61 @@
+<!-- wp:template-part {"slug":"header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"lp-main lp-page lp-pijler","layout":{"type":"constrained"}} -->
+<main class="wp-block-group lp-main lp-page lp-pijler"><!-- wp:group {"tagName":"section","align":"full","className":"lp-pijler-hero","layout":{"type":"default"}} -->
+<section class="wp-block-group alignfull lp-pijler-hero"><!-- wp:shortcode -->
+[lp_pijler_hero]
+<!-- /wp:shortcode --></section>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"wide","className":"lp-doc-wrap lp-doc-wrap--page","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide lp-doc-wrap lp-doc-wrap--page"><!-- wp:group {"className":"lp-doc lp-pijler-lead","layout":{"type":"default"}} -->
+<div class="wp-block-group lp-doc lp-pijler-lead"><!-- wp:shortcode -->
+[lp_pijler_content part="intro"]
+<!-- /wp:shortcode --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"lp-doc lp-pijler-body","layout":{"type":"default"}} -->
+<div class="wp-block-group lp-doc lp-pijler-body"><!-- wp:shortcode -->
+[lp_pijler_content part="rest"]
+<!-- /wp:shortcode --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"lp-doc","style":{"spacing":{"margin":{"top":"4rem"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group lp-doc" style="margin-top:4rem"><!-- wp:heading -->
+<h2 class="wp-block-heading">Standpunten</h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:query {"queryId":21,"query":{"perPage":50,"pages":0,"offset":0,"postType":"standpunt","order":"asc","orderBy":"title","inherit":true},"style":{"spacing":{"margin":{"top":"2rem"}}}} -->
+<div class="wp-block-query" style="margin-top:2rem"><!-- wp:post-template {"style":{"spacing":{"blockGap":"30px"}},"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"18rem"}} -->
+<!-- wp:group {"className":"is-style-lp-card","style":{"dimensions":{"minHeight":"100%"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
+<div class="wp-block-group is-style-lp-card" style="min-height:100%"><!-- wp:post-title {"level":3,"isLink":true} /-->
+
+<!-- wp:post-excerpt {"moreText":"Lees meer","excerptLength":30} /--></div>
+<!-- /wp:group -->
+<!-- /wp:post-template --></div>
+<!-- /wp:query -->
+
+<!-- wp:group {"className":"is-style-lp-callout","style":{"spacing":{"margin":{"top":"4rem"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-lp-callout" style="margin-top:4rem"><!-- wp:paragraph {"className":"lp-callout__label"} -->
+<p class="lp-callout__label">Doe mee</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Sta jij achter deze standpunten?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-lp-orange"} -->
+<div class="wp-block-button is-style-lp-orange"><a class="wp-block-button__link wp-element-button" href="/word-lid/">Word lid</a></div>
+<!-- /wp:button -->
+
+<!-- wp:button {"className":"is-style-lp-white"} -->
+<div class="wp-block-button is-style-lp-white"><a class="wp-block-button__link wp-element-button" href="/verkiezingen/standpunten/">Alle standpunten</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer"} /-->

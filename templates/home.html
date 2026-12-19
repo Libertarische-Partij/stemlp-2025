@@ -1,0 +1,55 @@
+<!-- wp:template-part {"slug":"header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"lp-main lp-page","layout":{"type":"constrained"}} -->
+<main class="wp-block-group lp-main lp-page"><!-- wp:group {"align":"wide","className":"lp-page-intro","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide lp-page-intro"><!-- wp:heading {"level":1,"className":"lp-page-intro__title"} -->
+<h1 class="wp-block-heading lp-page-intro__title">Nieuws</h1>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"wide","className":"lp-news-wrap","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide lp-news-wrap"><!-- wp:paragraph {"className":"is-style-lp-label"} -->
+<p class="is-style-lp-label">Laatste berichten</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:query {"queryId":21,"query":{"inherit":true},"className":"lp-news lp-news--archive"} -->
+<div class="wp-block-query lp-news lp-news--archive"><!-- wp:post-template {"layout":{"type":"grid","columnCount":3}} -->
+<!-- wp:group {"className":"lp-news-card","layout":{"type":"default"}} -->
+<div class="wp-block-group lp-news-card"><!-- wp:group {"className":"lp-news-card__media","layout":{"type":"default"}} -->
+<div class="wp-block-group lp-news-card__media"><!-- wp:post-featured-image {"isLink":true,"height":"300px"} /-->
+
+<!-- wp:group {"className":"lp-date-badge","layout":{"type":"default"}} -->
+<div class="wp-block-group lp-date-badge"><!-- wp:post-date {"format":"j","className":"lp-date-badge__day"} /-->
+
+<!-- wp:post-date {"format":"M","className":"lp-date-badge__month"} /--></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"lp-news-card__body","layout":{"type":"default"}} -->
+<div class="wp-block-group lp-news-card__body"><!-- wp:post-date {"format":"D j F Y","className":"lp-news-card__meta"} /-->
+
+<!-- wp:post-title {"level":3,"isLink":true,"className":"lp-news-card__title"} /-->
+
+<!-- wp:post-excerpt {"excerptLength":18,"className":"lp-news-card__excerpt"} /--></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+<!-- /wp:post-template -->
+
+<!-- wp:query-pagination {"paginationArrow":"arrow","className":"lp-news-pagination","layout":{"type":"flex","justifyContent":"center"}} -->
+<!-- wp:query-pagination-previous {"label":"Vorige"} /-->
+
+<!-- wp:query-pagination-numbers /-->
+
+<!-- wp:query-pagination-next {"label":"Volgende"} /-->
+<!-- /wp:query-pagination -->
+
+<!-- wp:query-no-results -->
+<!-- wp:paragraph -->
+<p>Er zijn hier (nog) geen berichten.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results --></div>
+<!-- /wp:query --></div>
+<!-- /wp:group --></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer"} /-->

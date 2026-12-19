@@ -1,0 +1,43 @@
+<!-- wp:template-part {"slug":"header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"lp-main lp-page lp-search","layout":{"type":"constrained"}} -->
+<main class="wp-block-group lp-main lp-page lp-search"><!-- wp:group {"align":"wide","className":"lp-page-intro","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide lp-page-intro"><!-- wp:paragraph {"className":"is-style-lp-label"} -->
+<p class="is-style-lp-label">Zoeken</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:shortcode -->
+[stemlp_search_title]
+<!-- /wp:shortcode -->
+
+<!-- wp:search {"label":"Zoeken","showLabel":false,"placeholder":"Waar ben je naar op zoek?","buttonText":"Zoeken","className":"lp-search-form"} /--></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"wide","className":"lp-doc-wrap lp-doc-wrap--page","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide lp-doc-wrap lp-doc-wrap--page"><!-- wp:query {"queryId":31,"query":{"perPage":12,"pages":0,"offset":0,"postType":"post","inherit":true}} -->
+<div class="wp-block-query"><!-- wp:post-template {"style":{"spacing":{"blockGap":"30px"}},"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"18rem"}} -->
+<!-- wp:group {"className":"is-style-lp-card","style":{"dimensions":{"minHeight":"100%"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
+<div class="wp-block-group is-style-lp-card" style="min-height:100%"><!-- wp:post-title {"level":3,"isLink":true} /-->
+
+<!-- wp:post-excerpt {"moreText":"Lees meer","excerptLength":30} /--></div>
+<!-- /wp:group -->
+<!-- /wp:post-template -->
+
+<!-- wp:query-pagination {"paginationArrow":"arrow","className":"lp-news-pagination","layout":{"type":"flex","justifyContent":"center"}} -->
+<!-- wp:query-pagination-previous {"label":"Vorige"} /-->
+
+<!-- wp:query-pagination-numbers /-->
+
+<!-- wp:query-pagination-next {"label":"Volgende"} /-->
+<!-- /wp:query-pagination -->
+
+<!-- wp:query-no-results -->
+<!-- wp:shortcode -->
+[lp_option name="lp_other_search_page_no_results"]
+<!-- /wp:shortcode -->
+<!-- /wp:query-no-results --></div>
+<!-- /wp:query --></div>
+<!-- /wp:group --></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer"} /-->

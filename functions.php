@@ -1,0 +1,391 @@
+<?php
+/**
+ * StemLP 2025 — child thema van Twenty Twenty-Five.
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+const STEMLP2025_VERSION = '1.6.0';
+
+require_once __DIR__ . '/includes/github-updater.php'; // Updates via GitHub-releases.
+
+/* Stylesheet van het child thema op de site en in de editor. */
+add_action(
+	'wp_enqueue_scripts',
+	static function (): void {
+		wp_enqueue_style( 'stemlp-2025', get_stylesheet_uri(), array(), STEMLP2025_VERSION . '.' . (int) filemtime( get_stylesheet_directory() . '/style.css' ) ); // Bestandstijd erbij: na elke upload laden browsers de nieuwe CSS.
+	}
+);
+
+add_action(
+	'after_setup_theme',
+	static function (): void {
+		add_editor_style( 'style.css' );
+
+		// Dezelfde menulocaties als het oude thema, zodat Weergave > Menu's blijft werken.
+		register_nav_menus(
+			array(
+				'primary'    => 'Hoofdmenu',
+				'footer'     => 'Footer menu',
+				'footer_cta' => 'Footer call-to-action',
+			)
+		);
+	}
+);
+
+add_action(
+	'init',
+	static function (): void {
+		register_block_pattern_category( 'stemlp', array( 'label' => 'Libertaire Partij' ) );
+
+		// Blokstijlen die redacteuren zelf kunnen kiezen in de editor (zijbalk > Stijlen).
+		register_block_style( 'core/paragraph', array( 'name' => 'lp-label', 'label' => 'LP label' ) );
+		register_block_style( 'core/group', array( 'name' => 'lp-callout', 'label' => 'LP kader' ) );
+		register_block_style( 'core/button', array( 'name' => 'lp-orange', 'label' => 'LP oranje' ) );
+		register_block_style( 'core/button', array( 'name' => 'lp-white', 'label' => 'LP wit' ) );
+		register_block_style( 'core/group', array( 'name' => 'lp-card', 'label' => 'LP kaart' ) );
+		register_block_style( 'core/group', array( 'name' => 'lp-rows', 'label' => 'LP rijen' ) );
+	}
+);
+
+/**
+ * Bij het activeren van dit thema:
+ * 1. menulocaties van het oude thema overnemen;
+ * 2. het klassieke hoofdmenu omzetten naar een blok-navigatiemenu voor de header;
+ * 3. het logo overnemen als dat nog niet als site-logo is ingesteld.
+ */
+add_action( 'after_switch_theme', 'stemlp2025_setup_after_switch' );
+
+function stemlp2025_setup_after_switch(): void {
+	$old_mods  = get_option( 'theme_mods_stemlp', array() );
+	$old_mods  = is_array( $old_mods ) ? $old_mods : array();
+	$locations = get_theme_mod( 'nav_menu_locations', array() );
+	$old_locs  = $old_mods['nav_menu_locations'] ?? array();
+
+	if ( is_array( $old_locs ) ) {
+		foreach ( array( 'primary', 'footer', 'footer_cta' ) as $loc ) {
+			if ( empty( $locations[ $loc ] ) && ! empty( $old_locs[ $loc ] ) ) {
+				$locations[ $loc ] = (int) $old_locs[ $loc ];
+			}
+		}
+		set_theme_mod( 'nav_menu_locations', $locations );
+	}
+
+	if ( ! get_option( 'site_logo' ) && ! empty( $old_mods['custom_logo'] ) ) {
+		update_option( 'site_logo', (int) $old_mods['custom_logo'] );
+	}
+
+	stemlp2025_create_primary_navigation();
+}
+
+function stemlp2025_create_primary_navigation(): int {
+	$existing = (int) get_option( 'stemlp2025_primary_nav_id' );
+	if ( $existing && 'publish' === get_post_status( $existing ) ) {
+		return $existing;
+	}
+
+	$locations = get_theme_mod( 'nav_menu_locations', array() );
+	$menu      = ! empty( $locations['primary'] ) ? wp_get_nav_menu_object( (int) $locations['primary'] ) : false;
+	if ( ! $menu || ! class_exists( 'WP_Classic_To_Block_Menu_Converter' ) ) {
+		return 0;
+	}
+
+	$blocks = WP_Classic_To_Block_Menu_Converter::convert( $menu );
+	if ( is_wp_error( $blocks ) || '' === $blocks ) {
+		return 0;
+	}
+
+	$nav_id = wp_insert_post(
+		array(
+			'post_type'    => 'wp_navigation',
+			'post_status'  => 'publish',
+			'post_title'   => 'Hoofdmenu (StemLP 2025)',
+			'post_content' => $blocks,
+		),
+		true
+	);
+	if ( is_wp_error( $nav_id ) ) {
+		return 0;
+	}
+	update_option( 'stemlp2025_primary_nav_id', (int) $nav_id, false );
+	return (int) $nav_id;
+}
+
+/**
+ * Het navigatieblok in de header (class "lp-primary-nav") wijst naar het hierboven
+ * aangemaakte menu. Zonder dit zou WordPress zelf een willekeurig bestaand menu kiezen.
+ */
+add_filter(
+	'render_block_data',
+	static function ( array $block ): array {
+		if ( 'core/navigation' !== ( $block['blockName'] ?? '' ) || ! empty( $block['attrs']['ref'] ) ) {
+			return $block;
+		}
+		if ( ! str_contains( (string) ( $block['attrs']['className'] ?? '' ), 'lp-primary-nav' ) ) {
+			return $block;
+		}
+		$nav_id = (int) get_option( 'stemlp2025_primary_nav_id' );
+		if ( ! $nav_id || 'publish' !== get_post_status( $nav_id ) ) {
+			$nav_id = stemlp2025_create_primary_navigation();
+		}
+		if ( $nav_id ) {
+			$block['attrs']['ref'] = $nav_id;
+		}
+		return $block;
+	}
+);
+
+/* Melding als de plugin LP Core ontbreekt: zonder die plugin blijven video's, evenementen enz. leeg. */
+add_action(
+	'admin_notices',
+	static function (): void {
+		if ( defined( 'LP_CORE_VERSION' ) || ! current_user_can( 'activate_plugins' ) ) {
+			return;
+		}
+		echo '<div class="notice notice-error"><p><strong>StemLP 2025:</strong> activeer ook de plugin <em>LP Core</em>. Zonder die plugin ontbreken de video\'s, evenementen, standpunten en contactgegevens op de site.</p></div>';
+	}
+);
+
+/**
+ * Tijdlijn (Geschiedenis): een jaartal tussen haakjes aan het eind van een H2,
+ * bv. "Het begin (1993)", wordt in het blokje op de tijdlijn gezet.
+ * De inhoud in de editor blijft gewoon "Het begin (1993)".
+ */
+add_filter( 'render_block_core/post-content', function ( $html, $block ) {
+	$class = $block['attrs']['className'] ?? '';
+	if ( ! preg_match( '/(^|\s)lp-timeline(\s|$)/', $class ) ) {
+		return $html;
+	}
+	return preg_replace_callback(
+		'#<h2([^>]*)>(.*?)\s*\((\d{4})\)\s*</h2>#s',
+		static function ( $m ) {
+			return '<h2' . $m[1] . '><span class="lp-timeline__year">' . $m[3] . '</span>' . $m[2] . '</h2>';
+		},
+		$html
+	);
+}, 10, 2 );
+
+/**
+ * Patronen: alleen eigen patronen zijn te kiezen.
+ * - Patronen die in de editor zijn gemaakt (Weergave → Editor → Patronen) blijven gewoon staan.
+ * - Patronen van dit thema (naam begint met "stemlp-2025/") of in de categorie "Libertaire Partij" blijven staan.
+ * - Alle andere (WordPress zelf, de online bibliotheek, Twenty Twenty-Five en plugins) worden verborgen.
+ */
+add_action( 'after_setup_theme', static function () {
+	remove_theme_support( 'core-block-patterns' );
+}, 20 );
+add_filter( 'should_load_remote_block_patterns', '__return_false' );
+
+function stemlp2025_only_own_patterns(): void {
+	$registry = WP_Block_Patterns_Registry::get_instance();
+	foreach ( $registry->get_all_registered() as $pattern ) {
+		$name = $pattern['name'] ?? '';
+		$own  = str_starts_with( $name, 'stemlp-2025/' ) || in_array( 'stemlp', (array) ( $pattern['categories'] ?? array() ), true );
+		if ( ! $own && $registry->is_registered( $name ) ) {
+			$registry->unregister( $name );
+		}
+	}
+}
+add_action( 'init', 'stemlp2025_only_own_patterns', 9999 );
+add_action( 'rest_api_init', 'stemlp2025_only_own_patterns', 9999 );
+
+/**
+ * Externe links in menu's en knoppen: openen in een nieuw venster, met een pijltje en een
+ * tekst voor schermlezers. Links naar stemlp.nl en subdomeinen (zoals leden.stemlp.nl) blijven intern.
+ */
+function stemlp2025_is_external_url( string $url ): bool {
+	$host = wp_parse_url( $url, PHP_URL_HOST );
+	if ( ! $host ) {
+		return false;
+	}
+	$host = strtolower( $host );
+	return 'stemlp.nl' !== $host && ! str_ends_with( $host, '.stemlp.nl' );
+}
+
+function stemlp2025_mark_external_link( string $html ): string {
+	return preg_replace_callback(
+		'/<a\b([^>]*)\bhref="([^"]+)"([^>]*)>(.*?)<\/a>/s',
+		static function ( array $m ): string {
+			if ( ! stemlp2025_is_external_url( html_entity_decode( $m[2] ) ) || str_contains( $m[1] . $m[3], 'lp-external' ) ) {
+				return $m[0];
+			}
+			$attrs = $m[1] . 'href="' . $m[2] . '"' . $m[3];
+			if ( ! str_contains( $attrs, 'target=' ) ) {
+				$attrs .= ' target="_blank"';
+			}
+			if ( ! str_contains( $attrs, 'rel=' ) ) {
+				$attrs .= ' rel="noopener"';
+			}
+			$attrs = str_contains( $attrs, 'class="' ) ? preg_replace( '/class="/', 'class="lp-external ', $attrs, 1 ) : $attrs . ' class="lp-external"';
+			$icon  = '' === trim( wp_strip_all_tags( $m[4] ) ) ? '' : '<span class="lp-ext-icon" aria-hidden="true"></span>';
+			$inner = '' === $icon ? $m[4] : preg_replace( '/([^\\s<>]+)((?:\\s*<\\/[^>]+>)*\\s*)$/u', '<span class="lp-nowrap">$1' . $icon . '</span>$2', $m[4], 1, $done );
+			if ( '' !== $icon && ! $done ) {
+				$inner = $m[4] . $icon;
+			}
+			return '<a' . $attrs . '>' . $inner . '<span class="screen-reader-text"> (externe website, opent in een nieuw venster)</span></a>';
+		},
+		$html
+	);
+}
+
+add_filter(
+	'render_block',
+	static function ( string $html, array $block ): string {
+		$name = $block['blockName'] ?? '';
+		if ( 'core/navigation-link' === $name || 'core/navigation-submenu' === $name ) {
+			return stemlp2025_mark_external_link( $html );
+		}
+		if ( 'core/button' === $name && str_contains( $html, 'libertairperspectief.nl' ) ) {
+			return stemlp2025_mark_external_link( $html );
+		}
+		return $html;
+	},
+	10,
+	2
+);
+
+/* Ook klassieke menu's (de footermenu's via [lp_menu]) krijgen de markering voor externe links. */
+add_filter(
+	'walker_nav_menu_start_el',
+	static fn( string $output ): string => stemlp2025_mark_external_link( $output ),
+	10,
+	1
+);
+
+/* Ook externe links in kieslijsten, verkiezingsinfo en in de inhoud van alle berichten en pagina's markeren. */
+add_filter(
+	'do_shortcode_tag',
+	static function ( string $output, string $tag ): string {
+		return in_array( $tag, array( 'lp_kandidaten', 'lp_verkiezing_info' ), true ) ? stemlp2025_mark_external_link( $output ) : $output;
+	},
+	10,
+	2
+);
+add_filter(
+	'the_content',
+	static fn( string $content ): string => doing_filter( 'get_the_excerpt' ) || doing_filter( 'wp_trim_excerpt' ) ? $content : stemlp2025_mark_external_link( $content ),
+	20
+);
+
+/**
+ * SVG-logo uit het thema (assets/lp-logo.svg), inline zodat de kleur via CSS (currentColor) te sturen is.
+ * Vervangt de afbeelding in het Site Logo-blok; zonder SVG-bestand blijft de gewone PNG staan.
+ */
+function stemlp2025_logo_svg( string $class = '' ): string {
+	static $svg = null;
+	if ( null === $svg ) {
+		$file = get_stylesheet_directory() . '/assets/lp-logo.svg';
+		$svg  = is_readable( $file ) ? trim( (string) file_get_contents( $file ) ) : '';
+	}
+	if ( '' === $svg ) {
+		return '';
+	}
+	return str_replace( '<svg ', '<svg class="lp-logo-svg ' . esc_attr( $class ) . '" role="img" aria-label="Libertaire Partij" focusable="false" ', $svg );
+}
+
+add_filter(
+	'render_block_core/site-logo',
+	static function ( string $html, array $block ): string {
+		$svg = stemlp2025_logo_svg();
+		if ( '' === $svg || ! str_contains( $html, '<img' ) ) {
+			return $html;
+		}
+		return preg_replace( '/<img\b[^>]*>/', $svg, $html, 1 );
+	},
+	10,
+	2
+);
+
+/* [stemlp_logo] — het SVG-logo als link naar de homepage (voor de footer). */
+add_shortcode(
+	'stemlp_logo',
+	static function ( $atts ): string {
+		$atts = shortcode_atts( array( 'class' => '' ), $atts, 'stemlp_logo' );
+		$svg  = stemlp2025_logo_svg();
+		if ( '' === $svg ) {
+			return '';
+		}
+		return '<a class="lp-logo-link ' . esc_attr( $atts['class'] ) . '" href="' . esc_url( home_url( '/' ) ) . '" rel="home">' . $svg . '</a>';
+	}
+);
+
+/* Zoekpagina: Nederlandse titel met het aantal resultaten. */
+add_shortcode(
+	'stemlp_search_title',
+	static function (): string {
+		global $wp_query;
+		$q     = get_search_query();
+		$count = (int) ( $wp_query->found_posts ?? 0 );
+		$title = '' === $q ? 'Zoeken' : sprintf( 'Zoekresultaten voor “%s”', esc_html( $q ) );
+		$html  = '<h1 class="wp-block-heading lp-page-intro__title">' . $title . '</h1>';
+		if ( '' !== $q ) {
+			$html .= '<p class="lp-search-count">' . esc_html( sprintf( 1 === $count ? '%d resultaat' : '%d resultaten', $count ) ) . '</p>';
+		}
+		return $html;
+	}
+);
+
+/* Zoekpagina: soort resultaat (Nieuws, Pagina, Standpunt, ...) als klein label boven de titel van elke kaart. */
+add_filter(
+	'render_block_core/post-title',
+	static function ( string $html, array $block, $instance ): string {
+		if ( ! is_search() || ! isset( $instance->context['postId'] ) ) {
+			return $html;
+		}
+		$type   = get_post_type( (int) $instance->context['postId'] );
+		$labels = array( 'post' => 'Nieuws', 'page' => 'Pagina', 'standpunt' => 'Standpunt', 'kandidaat' => 'Kandidaat', 'vacature' => 'Vacature', 'tribe_events' => 'Evenement', 'lp_youtube_video' => 'Video' );
+		$obj    = $type ? get_post_type_object( $type ) : null;
+		$label  = $labels[ $type ] ?? ( $obj ? $obj->labels->singular_name : '' );
+		return ( '' === $label ? '' : '<p class="lp-result-type">' . esc_html( $label ) . '</p>' ) . $html;
+	},
+	10,
+	3
+);
+
+/* Zoekpagina: zoekwoorden in titel en samenvatting markeren (alleen in tekst, niet in links of attributen). */
+function stemlp2025_highlight_terms( string $html ): string {
+	$words = array_filter(
+		array_map( 'trim', preg_split( '/\s+/', (string) get_search_query( false ) ) ),
+		static fn( $w ) => mb_strlen( $w ) >= 2
+	);
+	if ( ! $words ) {
+		return $html;
+	}
+	$pattern = '/(' . implode( '|', array_map( static fn( $w ) => preg_quote( esc_html( $w ), '/' ), $words ) ) . ')/iu';
+	$parts   = preg_split( '/(<[^>]*>)/', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
+	foreach ( $parts as $i => $part ) {
+		if ( '' !== $part && '<' !== $part[0] ) {
+			$parts[ $i ] = preg_replace( $pattern, '<mark class="lp-hl">$1</mark>', $part );
+		}
+	}
+	return implode( '', $parts );
+}
+add_filter(
+	'render_block',
+	static function ( string $html, array $block ): string {
+		if ( is_search() && in_array( $block['blockName'] ?? '', array( 'core/post-title', 'core/post-excerpt' ), true ) ) {
+			return stemlp2025_highlight_terms( $html );
+		}
+		return $html;
+	},
+	20,
+	2
+);
+
+/* Nieuwsbericht-hero: scherpe afbeelding (juiste srcset-maat), direct laden, met voorrang. */
+add_filter(
+	'render_block_core/post-featured-image',
+	static function ( string $html, array $block ): string {
+		if ( ! str_contains( $block['attrs']['className'] ?? '', 'lp-post-hero__img' ) ) {
+			return $html;
+		}
+		$html = preg_replace( '/\ssizes="[^"]*"/', ' sizes="(max-width: 781px) 100vw, 50vw"', $html, 1 );
+		$html = preg_replace( '/\sloading="lazy"/', '', $html );
+		if ( ! str_contains( $html, 'fetchpriority=' ) ) {
+			$html = preg_replace( '/<img\b/', '<img fetchpriority="high"', $html, 1 );
+		}
+		return $html;
+	},
+	10,
+	2
+);

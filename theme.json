@@ -1,0 +1,306 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"palette": [
+				{
+					"name": "Wit",
+					"slug": "base",
+					"color": "#ffffff"
+				},
+				{
+					"name": "Tekst",
+					"slug": "contrast",
+					"color": "#222222"
+				},
+				{
+					"name": "LP oranje",
+					"slug": "accent-1",
+					"color": "#f6921a"
+				},
+				{
+					"name": "LP linkblauw",
+					"slug": "accent-2",
+					"color": "#0071cf"
+				},
+				{
+					"name": "LP donkerblauw",
+					"slug": "accent-3",
+					"color": "#03254c"
+				},
+				{
+					"name": "Grijs",
+					"slug": "accent-4",
+					"color": "#686868"
+				},
+				{
+					"name": "Lichtgrijs",
+					"slug": "accent-5",
+					"color": "#f2f2f2"
+				},
+				{
+					"name": "Lijnkleur",
+					"slug": "accent-6",
+					"color": "#dddddd"
+				},
+				{
+					"name": "LP blauw",
+					"slug": "lp-blue",
+					"color": "#1167b1"
+				},
+				{
+					"name": "LP donkerblauw licht",
+					"slug": "lp-navy-light",
+					"color": "#053d7d"
+				},
+				{
+					"name": "LP footer",
+					"slug": "lp-footer",
+					"color": "#021327"
+				},
+				{
+					"name": "LP rood",
+					"slug": "lp-red",
+					"color": "#db3836"
+				}
+			]
+		},
+		"layout": {
+			"contentSize": "760px",
+			"wideSize": "1140px"
+		},
+		"shadow": {
+			"defaultPresets": false,
+			"presets": [
+				{
+					"name": "LP harde schaduw",
+					"slug": "lp-hard",
+					"shadow": "8px 8px 3px #555555"
+				},
+				{
+					"name": "LP kleine schaduw",
+					"slug": "lp-hard-small",
+					"shadow": "4px 4px 2px #555555"
+				},
+				{
+					"name": "LP knopschaduw",
+					"slug": "lp-button",
+					"shadow": "4px 4px 0 #222222"
+				}
+			]
+		},
+		"typography": {
+			"fontFamilies": [
+				{
+					"name": "Raleway",
+					"slug": "raleway",
+					"fontFamily": "Raleway, Arial, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Raleway",
+							"fontStyle": "normal",
+							"fontWeight": "400",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/raleway-latin-400-normal.woff2"
+							]
+						},
+						{
+							"fontFamily": "Raleway",
+							"fontStyle": "normal",
+							"fontWeight": "600",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/raleway-latin-600-normal.woff2"
+							]
+						},
+						{
+							"fontFamily": "Raleway",
+							"fontStyle": "normal",
+							"fontWeight": "700",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/raleway-latin-700-normal.woff2"
+							]
+						},
+						{
+							"fontFamily": "Raleway",
+							"fontStyle": "normal",
+							"fontWeight": "900",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/raleway-latin-900-normal.woff2"
+							]
+						}
+					]
+				},
+				{
+					"name": "Raleway (koppen)",
+					"slug": "manrope",
+					"fontFamily": "Raleway, Arial, sans-serif"
+				},
+				{
+					"name": "Monospace",
+					"slug": "fira-code",
+					"fontFamily": "ui-monospace, 'Courier New', monospace"
+				}
+			]
+		},
+		"useRootPaddingAwareAlignments": true
+	},
+	"styles": {
+		"color": {
+			"background": "var:preset|color|base",
+			"text": "var:preset|color|contrast"
+		},
+		"typography": {
+			"fontFamily": "var:preset|font-family|raleway",
+			"fontSize": "1rem",
+			"lineHeight": "1.7"
+		},
+		"elements": {
+			"link": {
+				"color": {
+					"text": "var:preset|color|accent-2"
+				},
+				"typography": {
+					"textDecoration": "underline"
+				},
+				":hover": {
+					"typography": {
+						"textDecoration": "none"
+					}
+				}
+			},
+			"heading": {
+				"color": {
+					"text": "var:preset|color|contrast"
+				},
+				"typography": {
+					"fontFamily": "var:preset|font-family|raleway",
+					"fontWeight": "900",
+					"textTransform": "uppercase",
+					"letterSpacing": "0"
+				}
+			},
+			"h1": {
+				"typography": {
+					"fontSize": "clamp(1.8rem, 1.4rem + 1.6vw, 2.4rem)"
+				}
+			},
+			"h2": {
+				"typography": {
+					"fontSize": "clamp(1.75rem, 1.2rem + 1.6vw, 2.375rem)"
+				}
+			},
+			"h3": {
+				"typography": {
+					"fontSize": "1rem"
+				}
+			},
+			"button": {
+				"color": {
+					"background": "var:preset|color|accent-3",
+					"text": "var:preset|color|base"
+				},
+				"border": {
+					"radius": "0",
+					"width": "0"
+				},
+				"shadow": "var:preset|shadow|lp-button",
+				"spacing": {
+					"padding": {
+						"top": "4px",
+						"bottom": "4px",
+						"left": "12px",
+						"right": "12px"
+					}
+				},
+				"typography": {
+					"fontFamily": "var:preset|font-family|raleway",
+					"fontSize": "0.8rem",
+					"fontWeight": "900",
+					"textTransform": "uppercase",
+					"textDecoration": "none",
+					"lineHeight": "1.7",
+					"letterSpacing": "0.08em"
+				},
+				":hover": {
+					"color": {
+						"background": "var:preset|color|lp-navy-light",
+						"text": "var:preset|color|base"
+					}
+				},
+				":focus": {
+					"color": {
+						"background": "var:preset|color|lp-navy-light",
+						"text": "var:preset|color|base"
+					}
+				}
+			},
+			"caption": {
+				"typography": {
+					"fontSize": "0.875rem"
+				}
+			},
+			"h4": {
+				"typography": {
+					"fontSize": "1.125rem"
+				}
+			}
+		},
+		"blocks": {
+			"core/navigation": {
+				"typography": {
+					"fontWeight": "900",
+					"fontSize": "15px",
+					"textTransform": "uppercase"
+				},
+				"elements": {
+					"link": {
+						"color": {
+							"text": "var:preset|color|accent-3"
+						},
+						"typography": {
+							"textDecoration": "none"
+						}
+					}
+				}
+			},
+			"core/post-date": {
+				"typography": {
+					"fontSize": "1rem"
+				}
+			},
+			"core/separator": {
+				"color": {
+					"text": "var:preset|color|accent-1"
+				}
+			},
+			"core/social-links": {
+				"spacing": {
+					"blockGap": {
+						"left": "0.75rem",
+						"top": "0.75rem"
+					}
+				}
+			}
+		}
+	},
+	"templateParts": [
+		{
+			"name": "header",
+			"title": "Header",
+			"area": "header"
+		},
+		{
+			"name": "footer",
+			"title": "Footer",
+			"area": "footer"
+		}
+	]
+}

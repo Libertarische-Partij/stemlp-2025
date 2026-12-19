@@ -1,0 +1,87 @@
+<!-- wp:template-part {"slug":"header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"lp-main lp-page lp-post","layout":{"type":"constrained"}} -->
+<main class="wp-block-group lp-main lp-page lp-post"><!-- wp:group {"tagName":"section","align":"full","className":"lp-post-hero","layout":{"type":"default"}} -->
+<section class="wp-block-group alignfull lp-post-hero"><!-- wp:group {"className":"lp-post-hero__in","layout":{"type":"default"}} -->
+<div class="wp-block-group lp-post-hero__in"><!-- wp:group {"className":"lp-post-hero__text","layout":{"type":"default"}} -->
+<div class="wp-block-group lp-post-hero__text"><!-- wp:post-terms {"term":"category","className":"is-style-lp-label","style":{"elements":{"link":{"color":{"text":"var:preset|color|base"}}}}} /-->
+
+<!-- wp:post-title {"level":1,"className":"lp-post-hero__title"} /-->
+
+<!-- wp:post-date {"format":"l j F Y","className":"lp-post-hero__date"} /--></div>
+<!-- /wp:group -->
+
+<!-- wp:post-featured-image {"sizeSlug":"full","className":"lp-post-hero__img"} /--></div>
+<!-- /wp:group --></section>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"wide","className":"lp-doc-wrap lp-doc-wrap--page","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide lp-doc-wrap lp-doc-wrap--page"><!-- wp:post-content {"className":"lp-doc","layout":{"type":"default"}} /-->
+
+<!-- wp:group {"className":"lp-post-nav","style":{"spacing":{"margin":{"top":"3rem"},"padding":{"top":"1.5rem"}},"border":{"top":{"color":"var:preset|color|accent-5","width":"2px"}}},"layout":{"type":"flex","justifyContent":"space-between","flexWrap":"wrap"}} -->
+<div class="wp-block-group lp-post-nav" style="border-top-color:var(--wp--preset--color--accent-5);border-top-width:2px;margin-top:3rem;padding-top:1.5rem"><!-- wp:post-navigation-link {"type":"previous","label":"Vorig bericht","showTitle":true,"arrow":"arrow"} /-->
+
+<!-- wp:post-navigation-link {"label":"Volgend bericht","showTitle":true,"arrow":"arrow"} /--></div>
+<!-- /wp:group -->
+
+<!-- wp:comments {"className":"lp-comments","style":{"spacing":{"margin":{"top":"3rem"}}}} -->
+<div class="wp-block-comments lp-comments" style="margin-top:3rem"><!-- wp:comments-title {"level":2} /-->
+
+<!-- wp:comment-template -->
+<!-- wp:group {"style":{"spacing":{"margin":{"bottom":"1.5rem"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group" style="margin-bottom:1.5rem"><!-- wp:group {"layout":{"type":"flex","flexWrap":"wrap"}} -->
+<div class="wp-block-group"><!-- wp:comment-author-name /-->
+
+<!-- wp:comment-date /--></div>
+<!-- /wp:group -->
+
+<!-- wp:comment-content /-->
+
+<!-- wp:comment-reply-link /--></div>
+<!-- /wp:group -->
+<!-- /wp:comment-template -->
+
+<!-- wp:comments-pagination -->
+<!-- wp:comments-pagination-previous /-->
+
+<!-- wp:comments-pagination-numbers /-->
+
+<!-- wp:comments-pagination-next /-->
+<!-- /wp:comments-pagination -->
+
+<!-- wp:post-comments-form /--></div>
+<!-- /wp:comments --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"wide","className":"lp-news-wrap","style":{"spacing":{"padding":{"top":"0"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide lp-news-wrap" style="padding-top:0"><!-- wp:paragraph {"className":"is-style-lp-label"} -->
+<p class="is-style-lp-label">Meer nieuws</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:query {"queryId":31,"query":{"perPage":3,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":false},"className":"lp-news lp-news--archive"} -->
+<div class="wp-block-query lp-news lp-news--archive"><!-- wp:post-template {"layout":{"type":"grid","columnCount":3}} -->
+<!-- wp:group {"className":"lp-news-card","layout":{"type":"default"}} -->
+<div class="wp-block-group lp-news-card"><!-- wp:group {"className":"lp-news-card__media","layout":{"type":"default"}} -->
+<div class="wp-block-group lp-news-card__media"><!-- wp:post-featured-image {"isLink":true,"height":"300px"} /-->
+
+<!-- wp:group {"className":"lp-date-badge","layout":{"type":"default"}} -->
+<div class="wp-block-group lp-date-badge"><!-- wp:post-date {"format":"j","className":"lp-date-badge__day"} /-->
+
+<!-- wp:post-date {"format":"M","className":"lp-date-badge__month"} /--></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"lp-news-card__body","layout":{"type":"default"}} -->
+<div class="wp-block-group lp-news-card__body"><!-- wp:post-date {"format":"D j F Y","className":"lp-news-card__meta"} /-->
+
+<!-- wp:post-title {"level":3,"isLink":true,"className":"lp-news-card__title"} /-->
+
+<!-- wp:post-excerpt {"excerptLength":18,"className":"lp-news-card__excerpt"} /--></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+<!-- /wp:post-template --></div>
+<!-- /wp:query --></div>
+<!-- /wp:group --></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer"} /-->
