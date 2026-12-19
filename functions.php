@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const STEMLP2025_VERSION = '1.12.2';
+const STEMLP2025_VERSION = '1.12.3';
 
 require_once __DIR__ . '/includes/github-updater.php'; // Updates via GitHub-releases.
 
@@ -533,7 +533,7 @@ foreach ( array( 'tec/archive-events', 'tec/single-event' ) as $stemlp2025_tec_b
 	add_filter(
 		'render_block_' . $stemlp2025_tec_block,
 		static function ( string $html ): string {
-			return str_contains( $html, '<main' ) ? $html : '<main class="lp-tec-main">' . $html . '</main>';
+			return str_contains( $html, '<main' ) ? $html : '<main id="wp--skip-link--target" tabindex="-1" class="lp-tec-main">' . $html . '</main>';
 		}
 	);
 }
@@ -551,4 +551,43 @@ add_filter(
 		return (string) preg_replace( '~<h3(\s[^>]*class=(["\'])[^"\']*\bgsection_title\b[^>]*)>(.*?)</h3>~is', '<h2$1>$3</h2>', $form_string );
 	},
 	20
+);
+
+/*
+ * Link "Ga naar de inhoud" binnen de <header> (landmark), in plaats van los bovenaan de pagina.
+ * WordPress zet hem vóór div.wp-site-blocks, buiten elk landmark; toegankelijkheidscheckers melden dat
+ * ("alle inhoud moet in een landmark staan"). Het thema zet de link nu zelf als eerste element in de
+ * header, en het doel (<main>) krijgt het vertrouwde id plus tabindex="-1", zodat de focus er echt heen gaat.
+ */
+remove_action( 'wp_enqueue_scripts', 'wp_enqueue_block_template_skip_link' );
+remove_action( 'wp_footer', 'the_block_template_skip_link' ); // Verouderde variant, anders komt er alsnog een tweede link.
+
+add_filter(
+	'render_block_core/template-part',
+	static function ( string $html, array $block ): string {
+		if ( 'header' !== ( $block['attrs']['slug'] ?? '' ) || str_contains( $html, 'lp-skip-link' ) ) {
+			return $html;
+		}
+		$link = '<a class="skip-link screen-reader-text lp-skip-link" id="wp-skip-link" href="#wp--skip-link--target">Ga naar de inhoud</a>';
+		return (string) preg_replace( '/^(\s*<[a-z]+\b[^>]*>)/i', '$1' . $link, $html, 1 );
+	},
+	10,
+	2
+);
+
+add_filter(
+	'render_block',
+	static function ( $html ) {
+		if ( ! is_string( $html ) || ! preg_match( '/^\s*<main\b/i', $html ) ) {
+			return $html;
+		}
+		if ( ! preg_match( '/^\s*<main\b[^>]*\bid=/i', $html ) ) {
+			$html = preg_replace( '/^(\s*<main\b)/i', '$1 id="wp--skip-link--target"', $html, 1 );
+		}
+		if ( ! preg_match( '/^\s*<main\b[^>]*\btabindex=/i', $html ) ) {
+			$html = preg_replace( '/^(\s*<main\b)/i', '$1 tabindex="-1"', $html, 1 );
+		}
+		return $html;
+	},
+	30
 );
