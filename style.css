@@ -1558,7 +1558,7 @@ h2.lp-intro__lead { text-transform: none !important; letter-spacing: -0.1px; }
 
 /* 1.4.3 Contrast: het linkblauw (#0071cf) haalt op lichtgrijs (#f2f2f2) maar 4,4:1.
    Op grijze vlakken een iets donkerder blauw: #005ea8 = 5,9:1 op grijs, 6,9:1 op wit. */
-:is(.has-accent-5-background-color, .lp-portal-note, .wp-block-quote:not(.is-style-lp-uitgelicht), .tribe-events-c-small-cta__price, .tribe-events-cost)
+:is(.has-accent-5-background-color, .has-accent-6-background-color, .lp-portal-note, .wp-block-quote:not(.is-style-lp-uitgelicht), .tribe-events-c-small-cta__price, .tribe-events-cost)
 	a:not(.wp-element-button):not(.wp-block-button__link) {
 	color: #005ea8;
 }
