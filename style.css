@@ -3,7 +3,7 @@ Theme Name:   StemLP 2025
 Description:  Child thema van Twenty Twenty-Five voor de Libertaire Partij. Neemt de huisstijl van het oude StemLP-thema over (kleuren, Raleway, harde schaduwen, hoofdletterkoppen). Werkt samen met de plugin LP Core.
 Author:       Libertaire Partij
 Template:     twentytwentyfive
-Version:      1.10.2
+Version:      1.11.0
 Update URI:   https://github.com/Libertarische-Partij/stemlp-2025
 Requires at least: 6.7
 Requires PHP: 8.1
@@ -1442,3 +1442,76 @@ mark.lp-hl { background: rgba(246, 146, 26, .28); color: inherit; padding: 0 .1e
    gegevensblok). Met de LP-kaarten is die overbodig en loopt hij dwars door de kaarten. */
 .single-tribe_events .tribe-events-event-meta::before,
 .single-tribe_events .tribe-events-event-meta::after { display: none !important; }
+
+/* ==== Toegankelijkheid (WCAG 2.2 AA) ==========================================================
+   Staat onderaan, zodat deze regels voorgaan op de rest. */
+
+/* 1.4.3 Contrast: witte tekst op oranje haalt maar 2,3:1. Op oranje vlakken daarom navy tekst (6,6:1). */
+.is-style-lp-label,
+.tribe-common .lp-events-intro .is-style-lp-label,
+.wp-block-button.is-style-lp-orange .wp-block-button__link,
+.wp-block-button__link.has-accent-1-background-color,
+.has-accent-1-background-color,
+.cta-orange, .lp-manifest-cta,
+.lp-contact-details .lp-contact h3,
+.gform_wrapper .gf_progressbar_percentage,
+.lp-agg-bron,
+.lp-news-card .lp-date-badge, .lp-news-card .lp-date-badge > *,
+.tribe-events .tribe-events-calendar-list__month-separator-text,
+.tribe-events .tribe-events-calendar-list__event-date-tag-datetime,
+.tribe-events .tribe-events-calendar-list__event-date-tag-datetime > *,
+.single-tribe_events .tribe-events-event-meta .tribe-events-single-section-title {
+	color: var(--wp--preset--color--accent-3) !important;
+}
+.wp-block-button.is-style-lp-orange .wp-block-button__link:hover,
+.wp-block-button.is-style-lp-orange .wp-block-button__link:focus-visible { color: var(--wp--preset--color--accent-3) !important; }
+.cta-orange a, .lp-manifest-cta a { color: var(--wp--preset--color--accent-3) !important; }
+
+/* Oranje tekst op wit haalt ook maar 2,3:1: bronvermelding van het grote citaat in navy. */
+.wp-block-quote.is-style-lp-groot cite { color: var(--wp--preset--color--accent-3); }
+.lp-result-type { color: #a85a00 !important; }
+
+/* 2.4.7 / 1.4.11 Zichtbare focus: dikke navy rand met wat ruimte (minstens 3:1 op wit),
+   en een witte rand op donkere of blauwe vlakken. */
+:where(a, button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+	outline: 3px solid var(--wp--preset--color--accent-3) !important;
+	outline-offset: 2px !important;
+}
+:is(.lp-footer, .lp-topbar-dark, .is-style-lp-callout, .lp-join, .lp-post-hero, .lp-pijler-hero, .lp-hero, .wp-block-cover,
+	.has-accent-3-background-color, .has-lp-footer-background-color, .has-lp-blue-background-color, .has-accent-2-background-color,
+	.wp-block-quote.is-style-lp-uitgelicht, .lp-contact-details .lp-contact)
+	:where(a, button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+	outline-color: #fff !important;
+}
+/* Gevulde navy knoppen: de rand komt los van de knop te staan, met wit ertussen. */
+.wp-element-button:focus-visible, .wp-block-button__link:focus-visible { outline-offset: 3px !important; }
+
+/* 2.4.1 Naar de inhoud springen: de link wordt zichtbaar zodra hij focus krijgt. */
+.skip-link.screen-reader-text:focus {
+	clip: auto !important; clip-path: none !important; width: auto !important; height: auto !important;
+	top: 8px !important; left: 8px !important; z-index: 100000 !important; padding: 12px 18px !important;
+	background: #fff !important; color: var(--wp--preset--color--accent-3) !important; font-weight: 800; text-decoration: underline;
+	box-shadow: var(--wp--preset--shadow--lp-button);
+}
+
+/* 1.3.1 Evenementen: The Events Calendar zet er een tweede, verborgen h1 bij; onze zichtbare titel is de h1. */
+.tribe-events-header__content-title .tec-a11y-title-hidden { display: none !important; }
+
+/* 2.5.8 Doelgrootte (minstens 24 bij 24 pixels) */
+.wp-block-navigation .wp-block-navigation__submenu-icon {
+	width: 24px !important; height: 24px !important; padding: 7px !important; margin-left: 0 !important; box-sizing: border-box;
+}
+.wp-block-navigation .wp-block-navigation__submenu-icon svg { width: 10px; height: 10px; }
+.lp-footer .lp-menu a { display: inline-block; padding-block: 3px; }
+.gform_wrapper input[type="checkbox"], .gform_wrapper input[type="radio"] { width: 22px !important; height: 22px !important; accent-color: var(--wp--preset--color--accent-3); }
+
+/* 1.4.1 Links in lopende tekst blijven onderstreept, ook bij hover */
+:is(.wp-block-post-content, .entry-content, .lp-doc, .tribe-events-single-event-description) :is(p, li) > a:not(.wp-element-button):not(.wp-block-button__link) {
+	text-decoration-line: underline !important; text-underline-offset: 3px;
+}
+
+/* 2.3.3 Minder beweging als de bezoeker dat in het systeem heeft ingesteld */
+@media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto !important; }
+	*, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

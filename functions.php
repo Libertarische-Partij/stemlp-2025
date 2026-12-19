@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const STEMLP2025_VERSION = '1.10.2';
+const STEMLP2025_VERSION = '1.11.0';
 
 require_once __DIR__ . '/includes/github-updater.php'; // Updates via GitHub-releases.
 
@@ -309,7 +309,7 @@ add_shortcode(
 		if ( '' === $svg ) {
 			return '';
 		}
-		return '<a class="lp-logo-link ' . esc_attr( $atts['class'] ) . '" href="' . esc_url( home_url( '/' ) ) . '" rel="home">' . $svg . '</a>';
+		return '<a class="lp-logo-link ' . esc_attr( $atts['class'] ) . '" href="' . esc_url( home_url( '/' ) ) . '" rel="home" aria-label="Libertaire Partij, naar de homepage">' . $svg . '</a>';
 	}
 );
 
@@ -461,4 +461,38 @@ add_action(
 	},
 	10,
 	3
+);
+
+/*
+ * Toegankelijkheid (WCAG 2.2 AA)
+ * - Menu's in de footer krijgen een naam, zodat schermlezers ze van het hoofdmenu kunnen onderscheiden.
+ * - De logolink in de kop zegt waar hij heen gaat.
+ */
+add_filter(
+	'render_block_lp/menu',
+	static function ( string $html, array $block ): string {
+		$labels = array(
+			'footer'     => 'Informatie',
+			'footer_cta' => 'Steun ons',
+		);
+		$loc    = (string) ( $block['attrs']['location'] ?? '' );
+		$label  = $labels[ $loc ] ?? ( '' !== $loc ? ucfirst( str_replace( '_', ' ', $loc ) ) : 'Menu' );
+		if ( str_contains( $html, '<nav' ) && ! preg_match( '/<nav\b[^>]*aria-label=/', $html ) ) {
+			$html = preg_replace( '/<nav\b/', '<nav aria-label="' . esc_attr( $label ) . '"', $html, 1 );
+		}
+		return $html;
+	},
+	10,
+	2
+);
+
+add_filter(
+	'render_block_core/site-logo',
+	static function ( string $html ): string {
+		if ( str_contains( $html, '<a ' ) && ! preg_match( '/<a\b[^>]*aria-label=/', $html ) ) {
+			$html = preg_replace( '/<a\b/', '<a aria-label="Libertaire Partij, naar de homepage"', $html, 1 );
+		}
+		return $html;
+	},
+	20
 );
