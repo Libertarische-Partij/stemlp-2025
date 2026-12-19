@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const STEMLP2025_VERSION = '1.6.0';
+const STEMLP2025_VERSION = '1.7.0';
 
 require_once __DIR__ . '/includes/github-updater.php'; // Updates via GitHub-releases.
 
@@ -388,4 +388,38 @@ add_filter(
 	},
 	10,
 	2
+);
+
+/*
+ * De thema-shortcodes ook als blok (categorie "Libertaire Partij"), via de blokmodule van LP Core.
+ */
+add_action(
+	'init',
+	static function (): void {
+		if ( ! function_exists( 'lp_core_register_shortcode_blocks' ) ) {
+			return;
+		}
+		lp_core_register_shortcode_blocks(
+			'stemlp',
+			array(
+				'logo'      => array(
+					'title'     => 'LP Logo (SVG)',
+					'icon'      => 'format-image',
+					'desc'      => 'Het LP-logo als SVG; neemt de tekstkleur over (wit in de footer).',
+					'shortcode' => 'stemlp_logo',
+					'fields'    => array(
+						'class' => array( 'type' => 'text', 'label' => 'Extra CSS-klasse', 'default' => '' ),
+					),
+				),
+				'zoektitel' => array(
+					'title'     => 'LP Zoektitel',
+					'icon'      => 'search',
+					'desc'      => 'De kop van de zoekresultaten: "Zoekresultaten voor …".',
+					'shortcode' => 'stemlp_search_title',
+					'fields'    => array(),
+				),
+			)
+		);
+	},
+	26
 );

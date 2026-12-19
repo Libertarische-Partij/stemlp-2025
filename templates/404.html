@@ -1,15 +1,41 @@
 <!-- wp:template-part {"slug":"header"} /-->
 
-<!-- wp:group {"tagName":"main","className":"lp-main lp-page","layout":{"type":"constrained"}} -->
-<main class="wp-block-group lp-main lp-page"><!-- wp:heading {"level":1} -->
-<h1 class="wp-block-heading">Pagina niet gevonden</h1>
+<!-- wp:group {"tagName":"main","className":"lp-main lp-page lp-404","layout":{"type":"constrained","wideSize":"1200px"}} -->
+<main class="wp-block-group lp-main lp-page lp-404"><!-- wp:columns {"verticalAlignment":"center","align":"wide"} -->
+<div class="wp-block-columns alignwide are-vertically-aligned-center"><!-- wp:column {"verticalAlignment":"center","width":"55%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:55%"><!-- wp:paragraph {"className":"is-style-lp-label"} -->
+<p class="is-style-lp-label">Foutmelding 404</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":1,"style":{"typography":{"fontSize":"clamp(2.4rem, 6vw, 4rem)","lineHeight":"1.05"}}} -->
+<h1 class="wp-block-heading" style="font-size:clamp(2.4rem, 6vw, 4rem);line-height:1.05">Oeps, kapot!</h1>
 <!-- /wp:heading -->
 
-<!-- wp:shortcode -->
-[lp_option name="lp_other_404_page_content"]
-<!-- /wp:shortcode -->
+<!-- wp:paragraph {"style":{"typography":{"fontSize":"1.2rem"}}} -->
+<p style="font-size:1.2rem">Deze pagina bestaat niet (meer). Misschien is hij verhuisd, of zat er een tikfout in de link. Zoek hieronder verder, of kies een van de pagina's die mensen het vaakst zoeken.</p>
+<!-- /wp:paragraph -->
 
-<!-- wp:search {"label":"Zoeken","buttonText":"Zoeken","placeholder":"Waar ben je naar op zoek?"} /--></main>
+<!-- wp:search {"label":"Zoeken op stemlp.nl","showLabel":false,"buttonText":"Zoeken","placeholder":"Waar ben je naar op zoek?"} /-->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/">Naar de homepage</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"verticalAlignment":"center","width":"45%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:45%"><!-- wp:image {"id":35748,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="https://stemlp.nl/wp-content/uploads/2025/10/kapotte-zaag-768x431.jpg" alt="Een kapotte zaag" class="wp-image-35748"/></figure>
+<!-- /wp:image --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+
+<!-- wp:pattern {"slug":"stemlp-2025/tegels-misschien-zoek-je"} /-->
+
+<!-- wp:paragraph {"align":"wide","className":"lp-portal-note"} -->
+<p class="alignwide lp-portal-note">Mis je echt iets? Mail de ICT-helpdesk via <a href="mailto:ict@stemlp.nl">ict@stemlp.nl</a> en vertel welke link je probeerde.</p>
+<!-- /wp:paragraph --></main>
 <!-- /wp:group -->
 
 <!-- wp:template-part {"slug":"footer"} /-->

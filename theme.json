@@ -301,6 +301,31 @@
 			"name": "footer",
 			"title": "Footer",
 			"area": "footer"
+		},
+		{
+			"name": "doe-mee-banner",
+			"title": "Doe mee-banner (homepage)",
+			"area": "uncategorized"
+		},
+		{
+			"name": "kader-standpunten",
+			"title": "Kader: Sta jij achter deze standpunten? (pijlerpagina's)",
+			"area": "uncategorized"
+		},
+		{
+			"name": "kader-kandidaat",
+			"title": "Kader: Wil jij ook op de lijst? (kieslijsten)",
+			"area": "uncategorized"
+		},
+		{
+			"name": "kader-geschiedenis",
+			"title": "Kader: Schrijf mee (Geschiedenis)",
+			"area": "uncategorized"
+		},
+		{
+			"name": "kader-meer-standpunten",
+			"title": "Kader: Meer standpunten (losse standpunten)",
+			"area": "uncategorized"
 		}
 	]
 }
