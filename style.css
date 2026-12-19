@@ -3,7 +3,7 @@ Theme Name:   StemLP 2025
 Description:  Child thema van Twenty Twenty-Five voor de Libertaire Partij. Neemt de huisstijl van het oude StemLP-thema over (kleuren, Raleway, harde schaduwen, hoofdletterkoppen). Werkt samen met de plugin LP Core.
 Author:       Libertaire Partij
 Template:     twentytwentyfive
-Version:      1.10.1
+Version:      1.10.2
 Update URI:   https://github.com/Libertarische-Partij/stemlp-2025
 Requires at least: 6.7
 Requires PHP: 8.1
@@ -1227,6 +1227,12 @@ mark.lp-hl { background: rgba(246, 146, 26, .28); color: inherit; padding: 0 .1e
 	color: #fff !important;
 }
 
+/* Tekst, pijltjes en iconen in deze knoppen volgen de knopkleur, ook bij hover (TEC zet er anders donkere tekst op) */
+.tribe-events :is(a.tribe-events-c-nav__prev, a.tribe-events-c-nav__next, a.tribe-events-c-nav__today) :is(span, svg, path),
+.tribe-events :is(a.tribe-events-c-nav__prev, a.tribe-events-c-nav__next, a.tribe-events-c-nav__today)::before,
+.tribe-events :is(a.tribe-events-c-nav__prev, a.tribe-events-c-nav__next, a.tribe-events-c-nav__today)::after,
+.lp-news-pagination a :is(span, *), .lp-news-pagination a::before, .lp-news-pagination a::after { color: inherit !important; fill: currentColor; }
+
 /* Nieuws: "‹ Vorige" en "Volgende ›" zoals bij video's */
 .lp-news-pagination .wp-block-query-pagination-previous-arrow,
 .lp-news-pagination .wp-block-query-pagination-next-arrow { display: none; }
@@ -1400,10 +1406,13 @@ mark.lp-hl { background: rgba(246, 146, 26, .28); color: inherit; padding: 0 .1e
 .single-tribe_events .tribe-events-sub-nav { display: flex; justify-content: space-between; gap: 1rem; margin: 0; padding: 0; list-style: none; }
 .single-tribe_events .tribe-events-sub-nav li { margin: 0; }
 .single-tribe_events .tribe-events-sub-nav a {
-	display: inline-flex; align-items: center; padding: .5rem .9rem; border: 1px solid currentColor; color: var(--wp--preset--color--accent-2);
-	font-weight: 700; text-decoration: none; box-shadow: var(--wp--preset--shadow--lp-hard-small);
+	display: inline-flex !important; align-items: center; gap: .4em; height: 40px; padding: 0 1rem !important; box-sizing: border-box;
+	border: 2px solid var(--wp--preset--color--accent-3) !important; background: #fff !important; color: var(--wp--preset--color--accent-3) !important;
+	font-size: .8rem !important; font-weight: 800 !important; letter-spacing: .06em; text-transform: uppercase; text-decoration: none !important;
+	box-shadow: var(--wp--preset--shadow--lp-button); transition: background-color .15s, color .15s;
 }
-.single-tribe_events .tribe-events-sub-nav a:hover { background: var(--wp--preset--color--accent-3); border-color: var(--wp--preset--color--accent-3); color: #fff; }
+.single-tribe_events .tribe-events-sub-nav a :is(span, *) { color: inherit !important; }
+.single-tribe_events .tribe-events-sub-nav a:is(:hover, :focus-visible) { background: var(--wp--preset--color--accent-3) !important; color: #fff !important; }
 .single-tribe_events #tribe-events-header { display: none; }
 
 @media (max-width: 781px) {
@@ -1428,3 +1437,8 @@ mark.lp-hl { background: rgba(246, 146, 26, .28); color: inherit; padding: 0 .1e
 @media (max-width: 781px) {
 	.single-tribe_events #tribe-events-content .tribe-block__venue { grid-column: 1 / -1; margin-top: 2rem !important; }
 }
+
+/* Losse evenementpagina: TEC tekent een grijze scheidingslijn over de volle breedte (::before op het
+   gegevensblok). Met de LP-kaarten is die overbodig en loopt hij dwars door de kaarten. */
+.single-tribe_events .tribe-events-event-meta::before,
+.single-tribe_events .tribe-events-event-meta::after { display: none !important; }
