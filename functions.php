@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const STEMLP2025_VERSION = '1.11.0';
+const STEMLP2025_VERSION = '1.11.1';
 
 require_once __DIR__ . '/includes/github-updater.php'; // Updates via GitHub-releases.
 
@@ -496,3 +496,44 @@ add_filter(
 	},
 	20
 );
+
+/*
+ * Schermlezers (WCAG 2.2 AA)
+ * - 3.2.5 / G201: een link die een nieuw tabblad opent, zegt dat ook (verborgen tekst of in het aria-label).
+ * - Een aria-label "undefined …" (fout uit een oude editor) wordt weggehaald, zodat de linktekst wordt voorgelezen.
+ */
+function stemlp2025_announce_new_tab( string $html ): string {
+	if ( is_admin() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || ! str_contains( $html, '_blank' ) ) {
+		return $html;
+	}
+	$notice = 'opent in een nieuw tabblad';
+	return (string) preg_replace_callback(
+		'~<a\b([^>]*\btarget=(["\'])_blank\2[^>]*)>(.*?)</a>~is',
+		static function ( array $m ) use ( $notice ): string {
+			$attrs = preg_replace( '~\saria-label=(["\'])undefined[^"\']*\1~i', '', $m[1] );
+			$inner = $m[3];
+			if ( str_contains( $inner, 'lp-sr-nieuw' ) || preg_match( '~nieuw(e)? (tab|tabblad|venster)~i', $inner ) ) {
+				return '<a' . $attrs . '>' . $inner . '</a>';
+			}
+			if ( preg_match( '~\saria-label=(["\'])(.*?)\1~is', $attrs, $l ) ) {
+				if ( ! preg_match( '~nieuw(e)? (tab|tabblad|venster)~i', $l[2] ) ) {
+					$attrs = str_replace( $l[0], ' aria-label="' . esc_attr( rtrim( html_entity_decode( $l[2] ) ) . ' (' . $notice . ')' ) . '"', $attrs );
+				}
+				return '<a' . $attrs . '>' . $inner . '</a>';
+			}
+			return '<a' . $attrs . '>' . $inner . '<span class="lp-sr-nieuw screen-reader-text"> (' . $notice . ')</span></a>';
+		},
+		$html
+	);
+}
+add_filter( 'render_block', static fn( $html ) => is_string( $html ) ? stemlp2025_announce_new_tab( $html ) : $html, 20 );
+
+/* 1.3.1 / 2.4.1: de evenementensjablonen van The Events Calendar hebben geen <main>; dan werkt ook "Ga naar de inhoud" niet. */
+foreach ( array( 'tec/archive-events', 'tec/single-event' ) as $stemlp2025_tec_block ) {
+	add_filter(
+		'render_block_' . $stemlp2025_tec_block,
+		static function ( string $html ): string {
+			return str_contains( $html, '<main' ) ? $html : '<main class="lp-tec-main">' . $html . '</main>';
+		}
+	);
+}
