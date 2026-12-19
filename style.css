@@ -1346,7 +1346,7 @@ mark.lp-hl { background: rgba(246, 146, 26, .28); color: inherit; padding: 0 .1e
 .single-tribe_events .tribe-events-event-meta.secondary .tribe-events-meta-group { width: 100% !important; }
 
 /* Vorige / volgende evenement, zoals de paginering */
-.single-tribe_events #tribe-events-footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 2px solid var(--wp--preset--color--accent-1); }
+.single-tribe_events #tribe-events-footer { order: 99; margin-top: 3rem; padding-top: 1.5rem; border-top: 2px solid var(--wp--preset--color--accent-1); }
 .single-tribe_events .tribe-events-sub-nav { display: flex; justify-content: space-between; gap: 1rem; margin: 0; padding: 0; list-style: none; }
 .single-tribe_events .tribe-events-sub-nav li { margin: 0; }
 .single-tribe_events .tribe-events-sub-nav a {
