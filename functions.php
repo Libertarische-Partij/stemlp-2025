@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const STEMLP2025_VERSION = '1.7.1';
+const STEMLP2025_VERSION = '1.8.0';
 
 require_once __DIR__ . '/includes/github-updater.php'; // Updates via GitHub-releases.
 
@@ -422,4 +422,39 @@ add_action(
 		);
 	},
 	26
+);
+
+/*
+ * Evenementen (The Events Calendar): een kop en tabs "Aankomend / Afgelopen" boven de zoekbalk.
+ * Staat in de weergave zelf, zodat hij ook goed blijft als de agenda zonder herladen wisselt.
+ */
+add_action(
+	'tribe_template_before_include:events/v2/components/events-bar',
+	static function ( $file, $name, $template ): void {
+		$view = ( is_object( $template ) && method_exists( $template, 'get' ) ) ? $template->get( 'view' ) : null;
+		$mode = ( $view && method_exists( $view, 'get_context' ) ) ? (string) $view->get_context()->get( 'event_display_mode' ) : '';
+		$slug = ( $view && method_exists( $view, 'get_slug' ) ) ? (string) $view->get_slug() : '';
+		$past = 'past' === $mode;
+		$list = function_exists( 'tribe_get_listview_link' ) ? (string) tribe_get_listview_link() : home_url( '/evenementen/lijst/' );
+		$tabs = array(
+			array( 'Aankomend', $list, ! $past && 'list' === $slug ),
+			array( 'Afgelopen', add_query_arg( 'eventDisplay', 'past', $list ), $past ),
+		);
+		echo '<div class="lp-events-intro">';
+		echo '<p class="is-style-lp-label">Agenda</p>';
+		echo '<h1 class="lp-events-intro__title">' . esc_html( $past ? 'Afgelopen evenementen' : 'Evenementen' ) . '</h1>';
+		echo '<nav class="lp-events-tabs" aria-label="Aankomende of afgelopen evenementen">';
+		foreach ( $tabs as $tab ) {
+			printf(
+				'<a class="lp-events-tabs__tab%s" href="%s" data-js="tribe-events-view-link"%s>%s</a>',
+				$tab[2] ? ' is-active' : '',
+				esc_url( $tab[1] ),
+				$tab[2] ? ' aria-current="page"' : '',
+				esc_html( $tab[0] )
+			);
+		}
+		echo '</nav></div>';
+	},
+	10,
+	3
 );
