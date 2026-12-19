@@ -1535,3 +1535,7 @@ mark.lp-hl { background: rgba(246, 146, 26, .28); color: inherit; padding: 0 .1e
 :is(h1, h2, h3, h4) { overflow-wrap: break-word; hyphens: auto; }
 .lp-post-hero__in, .lp-post-hero__in:not(:has(.lp-post-hero__img)) { grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 782px) { .lp-post-hero__in:has(.lp-post-hero__img) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+:is(.wp-block-post-content, .entry-content, .lp-doc) :is(p, li, dd, td, figcaption) { overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+	:is(.wp-block-post-content, .entry-content, .lp-doc) :is(ul, ol) :is(ul, ol) { padding-left: 1.1em; }
+}
