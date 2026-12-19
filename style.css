@@ -3,7 +3,7 @@ Theme Name:   StemLP 2025
 Description:  Child thema van Twenty Twenty-Five voor de Libertaire Partij. Neemt de huisstijl van het oude StemLP-thema over (kleuren, Raleway, harde schaduwen, hoofdletterkoppen). Werkt samen met de plugin LP Core.
 Author:       Libertaire Partij
 Template:     twentytwentyfive
-Version:      1.12.6
+Version:      1.12.7
 Update URI:   https://github.com/Libertarische-Partij/stemlp-2025
 Requires at least: 6.7
 Requires PHP: 8.1
@@ -1611,4 +1611,55 @@ h2.lp-intro__lead { text-transform: none !important; letter-spacing: -0.1px; }
 .editor-styles-wrapper .is-root-container > h4.wp-block-heading::after { content: "H4"; }
 .editor-styles-wrapper .is-root-container > h5.wp-block-heading::after { content: "H5"; }
 .editor-styles-wrapper .is-root-container > h6.wp-block-heading::after { content: "H6"; }
+
+/* ==== Lijststijlen (Stijlen in de zijbalk van het lijstblok) =====================================
+   Werken voor opsommingen en genummerde lijsten. Nummers via de ingebouwde teller "list-item",
+   zodat startnummer, omgekeerd tellen en het soort nummering (1, a, A, i, I) blijven werken. */
+.wp-block-list:is(.is-style-lp-blokjes, .is-style-lp-vinkjes, .is-style-lp-genummerd, .is-style-lp-stappen, .is-style-lp-geen) { list-style: none; padding-left: 0; }
+.wp-block-list:is(.is-style-lp-blokjes, .is-style-lp-vinkjes, .is-style-lp-genummerd, .is-style-lp-stappen) > li { position: relative; }
+.wp-block-list:is(.is-style-lp-blokjes, .is-style-lp-vinkjes) > li { margin: .45em 0; padding-left: 1.6em; }
+
+/* LP blokjes: oranje vierkantje; genummerd: oranje vet cijfer */
+.wp-block-list.is-style-lp-blokjes > li::before {
+	content: ""; position: absolute; top: .55em; left: .15em; width: .55em; height: .55em; background: var(--wp--preset--color--accent-1);
+}
+ol.wp-block-list.is-style-lp-blokjes > li::before {
+	content: counter(list-item) "."; top: 0; left: 0; width: auto; height: auto; background: none;
+	color: var(--wp--preset--color--accent-1); font-weight: 900;
+}
+
+/* LP vinkjes */
+.wp-block-list.is-style-lp-vinkjes > li::before {
+	content: "\2713"; position: absolute; top: 0; left: .1em; color: var(--wp--preset--color--accent-1); font-weight: 900;
+}
+
+/* LP genummerd: wit cijfer in een navy vierkant */
+.wp-block-list.is-style-lp-genummerd > li { min-height: 2.1em; margin: .9em 0; padding: .3em 0 0 3em; }
+.wp-block-list.is-style-lp-genummerd > li::before,
+.wp-block-list.is-style-lp-stappen > li::before {
+	content: counter(list-item); position: absolute; top: 0; left: 0; display: grid; place-items: center;
+	width: 2.1em; height: 2.1em; background: var(--wp--preset--color--accent-3); color: #fff;
+	font-family: Raleway, Arial, sans-serif; font-size: 1em; font-weight: 900; line-height: 1;
+	box-shadow: 3px 3px 0 var(--wp--preset--color--accent-1);
+}
+
+/* LP stappen: genummerde stappen met een verbindingslijn */
+.wp-block-list.is-style-lp-stappen > li { margin: 0; padding: .3em 0 1.5em 3.2em; }
+.wp-block-list.is-style-lp-stappen > li::before { border-radius: 50%; box-shadow: none; background: var(--wp--preset--color--accent-1); color: var(--wp--preset--color--accent-3); }
+.wp-block-list.is-style-lp-stappen > li:not(:last-child)::after {
+	content: ""; position: absolute; top: 2.3em; bottom: .2em; left: calc(1.05em - 2px); width: 4px; background: var(--wp--preset--color--accent-6);
+}
+
+/* Soort nummering bij genummerde lijsten */
+ol.wp-block-list[type="a"]:is(.is-style-lp-blokjes) > li::before { content: counter(list-item, lower-alpha) "."; }
+ol.wp-block-list[type="A"]:is(.is-style-lp-blokjes) > li::before { content: counter(list-item, upper-alpha) "."; }
+ol.wp-block-list[type="i"]:is(.is-style-lp-blokjes) > li::before { content: counter(list-item, lower-roman) "."; }
+ol.wp-block-list[type="I"]:is(.is-style-lp-blokjes) > li::before { content: counter(list-item, upper-roman) "."; }
+ol.wp-block-list[type="a"]:is(.is-style-lp-genummerd, .is-style-lp-stappen) > li::before { content: counter(list-item, lower-alpha); }
+ol.wp-block-list[type="A"]:is(.is-style-lp-genummerd, .is-style-lp-stappen) > li::before { content: counter(list-item, upper-alpha); }
+ol.wp-block-list[type="i"]:is(.is-style-lp-genummerd, .is-style-lp-stappen) > li::before { content: counter(list-item, lower-roman); }
+ol.wp-block-list[type="I"]:is(.is-style-lp-genummerd, .is-style-lp-stappen) > li::before { content: counter(list-item, upper-roman); }
+
+/* Zonder opsommingsteken */
+.wp-block-list.is-style-lp-geen > li { margin: .35em 0; }
 
