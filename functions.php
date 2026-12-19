@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const STEMLP2025_VERSION = '1.12.6';
+const STEMLP2025_VERSION = '1.12.7';
 
 require_once __DIR__ . '/includes/github-updater.php'; // Updates via GitHub-releases.
 
@@ -49,6 +49,11 @@ add_action(
 		register_block_style( 'core/quote', array( 'name' => 'lp-uitgelicht', 'label' => 'LP uitgelicht' ) );
 		register_block_style( 'core/quote', array( 'name' => 'lp-groot', 'label' => 'LP groot citaat' ) );
 		register_block_style( 'core/heading', array( 'name' => 'lp-streep', 'label' => 'LP oranje streep' ) );
+		register_block_style( 'core/list', array( 'name' => 'lp-blokjes', 'label' => 'LP blokjes' ) );
+		register_block_style( 'core/list', array( 'name' => 'lp-vinkjes', 'label' => 'LP vinkjes' ) );
+		register_block_style( 'core/list', array( 'name' => 'lp-genummerd', 'label' => 'LP genummerd' ) );
+		register_block_style( 'core/list', array( 'name' => 'lp-stappen', 'label' => 'LP stappen' ) );
+		register_block_style( 'core/list', array( 'name' => 'lp-geen', 'label' => 'Zonder opsommingsteken' ) );
 	}
 );
 
