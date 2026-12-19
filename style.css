@@ -464,7 +464,7 @@ input[type="submit"], input[type="button"], button.gform_button, .gform_wrapper 
 
 /* Citaatstijlen om uit te kiezen (Stijlen in de zijbalk). Geen dunne rand: accent met kleur en vlak. */
 .wp-block-quote:is(.is-style-lp-accent, .is-style-lp-uitgelicht, .is-style-lp-groot) {
-	max-width: var(--wp--style--global--content-size, 100%); margin-inline: auto !important; border: 0; text-align: left; font-style: normal; box-sizing: border-box;
+	max-width: var(--wp--style--global--content-size, 100%); margin-inline: auto !important; margin-block: 2rem !important; border: 0; text-align: left; font-style: normal; box-sizing: border-box;
 }
 .wp-block-quote:is(.is-style-lp-accent, .is-style-lp-uitgelicht, .is-style-lp-groot)::after { display: none; }
 .wp-block-quote:is(.is-style-lp-accent, .is-style-lp-uitgelicht, .is-style-lp-groot) > p { margin: 0; }
