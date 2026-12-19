@@ -591,3 +591,11 @@ add_filter(
 	},
 	30
 );
+
+/* Het zoekformulier is een landmark (role="search"); met een naam is het te onderscheiden van de menu's. */
+add_filter(
+	'render_block_core/search',
+	static function ( string $html ): string {
+		return preg_match( '/<form\b[^>]*aria-label=/i', $html ) ? $html : (string) preg_replace( '/<form\b/i', '<form aria-label="Zoeken op de site"', $html, 1 );
+	}
+);

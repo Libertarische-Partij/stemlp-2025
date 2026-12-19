@@ -1552,3 +1552,6 @@ mark.lp-hl { background: rgba(246, 146, 26, .28); color: inherit; padding: 0 .1e
 }
 .skip-link.screen-reader-text:focus { position: fixed !important; top: calc(var(--wp-admin--admin-bar--height, 0px) + 8px) !important; }
 main[tabindex="-1"]:focus { outline: none; }
+
+/* De openingszin van een sectie (lp-intro__lead) is een h2; zonder hoofdletters en met de letterafstand van de alinea */
+h2.lp-intro__lead { text-transform: none !important; letter-spacing: -0.1px; }
