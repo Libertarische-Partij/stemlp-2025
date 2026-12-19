@@ -438,7 +438,7 @@ button.gform_button:hover,
 .wp-block-quote,
 :where(.wp-block-post-content, .entry-content) > blockquote:not([class]) {
 	position: relative; box-sizing: border-box;
-	max-width: var(--wp--style--global--content-size, 100%); margin-inline: auto !important; margin-block: 2rem !important;
+	margin-block: 2rem !important;
 	padding: 1.25rem 1.5rem 1.25rem 1.75rem; border: 0; text-align: left; font-style: normal;
 	background: var(--wp--preset--color--accent-5); box-shadow: inset 6px 0 0 var(--wp--preset--color--accent-1);
 	color: var(--wp--preset--color--contrast); font-size: 1.1rem; line-height: 1.65;
