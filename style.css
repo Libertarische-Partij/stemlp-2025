@@ -850,7 +850,7 @@ input[type="submit"], input[type="button"], button.gform_button, .gform_wrapper 
 .gform_wrapper .gfield_description, .gform_wrapper .gform-field-label--type-sub, .gform_wrapper .ginput_counter { font-size: .9375rem !important; line-height: 1.5 !important; }
 /* Velden: overal even hoog en wit, en altijd de volle breedte van hun kolom (smalle en middelgrote velden
    waren in de editor en op de site verschillend breed, en een telefoonnummer paste er soms niet in) */
-.gform_wrapper .gfield:not(.gfield--type-product) :is(input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input[type="url"], input[type="password"], input[type="date"]):not([readonly]),
+.gform_wrapper .gfield :is(input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input[type="url"], input[type="password"], input[type="date"]):not([readonly]),
 .gform_wrapper .gfield select {
 	box-sizing: border-box; min-height: 44px !important; padding: 8px 10px !important;
 	background-color: #fff !important; font-size: 1rem !important; line-height: 1.4 !important;
