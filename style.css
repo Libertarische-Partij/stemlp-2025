@@ -3,7 +3,7 @@ Theme Name:   StemLP 2025
 Description:  Child thema van Twenty Twenty-Five voor de Libertaire Partij. Neemt de huisstijl van het oude StemLP-thema over (kleuren, Raleway, harde schaduwen, hoofdletterkoppen). Werkt samen met de plugin LP Core.
 Author:       Libertaire Partij
 Template:     twentytwentyfive
-Version:      1.11.1
+Version:      1.12.0
 Update URI:   https://github.com/Libertarische-Partij/stemlp-2025
 Requires at least: 6.7
 Requires PHP: 8.1
@@ -769,8 +769,10 @@ input[type="submit"], input[type="button"], button.gform_button, .gform_wrapper 
 .lp-contact-form .wp-block-post-content > p:first-child { margin-top: 0; color: var(--wp--preset--color--accent-3); font-size: 1.2rem; font-weight: 600; }
 .lp-contact-details { padding: 30px 30px 28px; }
 .lp-contact-details .lp-contact { color: #fff; }
-.lp-contact-details .lp-contact address { margin: 0 0 1.25rem; font-size: 1.05rem; line-height: 1.6; }
-.lp-contact-details .lp-contact address strong { font-weight: 900; text-transform: uppercase; }
+.lp-contact-details .lp-contact address { margin: 0; font-style: normal; }
+.lp-contact-details .lp-contact address:not(:has(.lp-contact__adres)):not(:has(dl)),
+.lp-contact-details .lp-contact .lp-contact__adres { margin: 0 0 1.25rem; font-size: 1.05rem; line-height: 1.6; }
+.lp-contact-details .lp-contact :is(address, .lp-contact__adres) > strong { font-weight: 900; text-transform: uppercase; }
 .lp-contact-details .lp-contact dl { margin: 0 0 1.5rem; gap: .35rem 1rem; }
 .lp-contact-details .lp-contact dt { color: rgba(255, 255, 255, .7); font-weight: 600; }
 .lp-contact-details .lp-contact a { color: #fff; text-decoration-color: var(--wp--preset--color--accent-1); text-underline-offset: 3px; }
