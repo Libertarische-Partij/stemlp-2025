@@ -17,9 +17,9 @@ defined( 'ABSPATH' ) || exit;
 
 <!-- wp:columns {"verticalAlignment":"center","className":"lp-intro__cols"} -->
 <div class="wp-block-columns are-vertically-aligned-center lp-intro__cols"><!-- wp:column {"verticalAlignment":"center","width":"58%"} -->
-<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:58%"><!-- wp:paragraph {"className":"lp-intro__lead"} -->
-<p class="lp-intro__lead">Een openingszin met <strong>de kern</strong> van het verhaal.</p>
-<!-- /wp:paragraph -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:58%"><!-- wp:heading {"className":"lp-intro__lead"} -->
+<h2 class="wp-block-heading lp-intro__lead">Een openingszin met <strong>de kern</strong> van het verhaal.</h2>
+<!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"lp-intro__text"} -->
 <p class="lp-intro__text">Een paar zinnen uitleg. Houd het kort; de lezer klikt door voor meer.</p>

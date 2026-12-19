@@ -3,7 +3,7 @@ Theme Name:   StemLP 2025
 Description:  Child thema van Twenty Twenty-Five voor de Libertaire Partij. Neemt de huisstijl van het oude StemLP-thema over (kleuren, Raleway, harde schaduwen, hoofdletterkoppen). Werkt samen met de plugin LP Core.
 Author:       Libertaire Partij
 Template:     twentytwentyfive
-Version:      1.12.2
+Version:      1.12.3
 Update URI:   https://github.com/Libertarische-Partij/stemlp-2025
 Requires at least: 6.7
 Requires PHP: 8.1
@@ -1544,3 +1544,14 @@ mark.lp-hl { background: rgba(246, 146, 26, .28); color: inherit; padding: 0 .1e
 
 /* Sectiekoppen in formulieren behouden hun formaat nu ze h2 kunnen zijn */
 .gform_wrapper h2.gsection_title { font-size: 16px !important; line-height: 18px !important; margin-block: 16px !important; }
+
+/* Link "Ga naar de inhoud": verborgen tot hij focus krijgt (de stijl van WordPress zelf wordt niet meer geladen) */
+.skip-link.screen-reader-text:not(:focus) {
+	position: absolute !important; width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important;
+	overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important; border: 0 !important;
+}
+.skip-link.screen-reader-text:focus { position: fixed !important; top: calc(var(--wp-admin--admin-bar--height, 0px) + 8px) !important; }
+main[tabindex="-1"]:focus { outline: none; }
+
+/* De openingszin van een sectie (lp-intro__lead) is een h2; zonder hoofdletters en met de letterafstand van de alinea */
+h2.lp-intro__lead { text-transform: none !important; letter-spacing: -0.1px; }
