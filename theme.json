@@ -288,6 +288,92 @@
 						"top": "0.75rem"
 					}
 				}
+			},
+			"core/paragraph": {
+				"variations": {
+					"text-annotation": {
+						"css": "width: fit-content; box-shadow: var(--wp--preset--shadow--lp-hard-small, 4px 4px 0 #222);",
+						"color": {
+							"text": "var:preset|color|accent-3",
+							"background": "var:preset|color|base"
+						},
+						"typography": {
+							"fontFamily": "var:preset|font-family|raleway",
+							"fontSize": "0.8rem",
+							"fontWeight": "800",
+							"lineHeight": "1.4",
+							"letterSpacing": "0.06em",
+							"textTransform": "uppercase"
+						},
+						"border": {
+							"color": "var:preset|color|accent-3",
+							"style": "solid",
+							"width": "2px",
+							"radius": "0"
+						},
+						"spacing": {
+							"padding": {
+								"top": "0.3rem",
+								"right": "0.7rem",
+								"bottom": "0.3rem",
+								"left": "0.7rem"
+							}
+						},
+						"elements": {
+							"link": {
+								"color": {
+									"text": "var:preset|color|accent-3"
+								},
+								"typography": {
+									"textDecoration": "underline"
+								}
+							}
+						}
+					}
+				}
+			},
+			"core/heading": {
+				"variations": {
+					"text-annotation": {
+						"css": "width: fit-content; box-shadow: var(--wp--preset--shadow--lp-hard-small, 4px 4px 0 #222);",
+						"color": {
+							"text": "var:preset|color|accent-3",
+							"background": "var:preset|color|base"
+						},
+						"typography": {
+							"fontFamily": "var:preset|font-family|raleway",
+							"fontSize": "0.8rem",
+							"fontWeight": "800",
+							"lineHeight": "1.4",
+							"letterSpacing": "0.06em",
+							"textTransform": "uppercase"
+						},
+						"border": {
+							"color": "var:preset|color|accent-3",
+							"style": "solid",
+							"width": "2px",
+							"radius": "0"
+						},
+						"spacing": {
+							"padding": {
+								"top": "0.3rem",
+								"right": "0.7rem",
+								"bottom": "0.3rem",
+								"left": "0.7rem"
+							}
+						},
+						"elements": {
+							"link": {
+								"color": {
+									"text": "var:preset|color|accent-3"
+								},
+								"typography": {
+									"textDecoration": "underline"
+								}
+							}
+						}
+					}
+				}
 			}
 		}
 	},
