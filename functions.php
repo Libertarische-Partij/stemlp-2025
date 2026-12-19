@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const STEMLP2025_VERSION = '1.12.0';
+const STEMLP2025_VERSION = '1.12.1';
 
 require_once __DIR__ . '/includes/github-updater.php'; // Updates via GitHub-releases.
 
@@ -537,3 +537,18 @@ foreach ( array( 'tec/archive-events', 'tec/single-event' ) as $stemlp2025_tec_b
 		}
 	);
 }
+
+/*
+ * 1.3.1 Koppen in Gravity Forms: sectiekoppen zijn altijd h3, ook als de formuliertitel (h2) niet getoond wordt.
+ * Dan volgt er een h3 direct op de h1 van de pagina. Zonder zichtbare titel worden sectiekoppen daarom h2.
+ */
+add_filter(
+	'gform_get_form_filter',
+	static function ( $form_string ) {
+		if ( ! is_string( $form_string ) || str_contains( $form_string, 'gform_title' ) || ! str_contains( $form_string, 'gsection_title' ) ) {
+			return $form_string;
+		}
+		return (string) preg_replace( '~<h3(\s[^>]*class=(["\'])[^"\']*\bgsection_title\b[^>]*)>(.*?)</h3>~is', '<h2$1>$3</h2>', $form_string );
+	},
+	20
+);
