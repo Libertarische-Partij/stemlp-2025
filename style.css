@@ -3,7 +3,7 @@ Theme Name:   StemLP 2025
 Description:  Child thema van Twenty Twenty-Five voor de Libertaire Partij. Neemt de huisstijl van het oude StemLP-thema over (kleuren, Raleway, harde schaduwen, hoofdletterkoppen). Werkt samen met de plugin LP Core.
 Author:       Libertaire Partij
 Template:     twentytwentyfive
-Version:      1.9.1
+Version:      1.10.0
 Update URI:   https://github.com/Libertarische-Partij/stemlp-2025
 Requires at least: 6.7
 Requires PHP: 8.1
@@ -454,6 +454,64 @@ button.gform_button:hover,
 }
 .wp-block-quote::before { top: -10px; left: 10px; }
 .wp-block-quote::after { bottom: -10px; right: 10px; }
+
+/* Knoppen: altijd vet en in hoofdletters */
+.wp-element-button, .wp-block-button__link, .wp-block-file__button, .wp-block-search__button,
+input[type="submit"], input[type="button"], button.gform_button, .gform_wrapper .gform_next_button, .gform_wrapper .gform_previous_button, .mc4wp-form button,
+.tribe-common .tribe-common-c-btn:not(.tribe-common-c-btn-icon):not(.tribe-common-c-btn__clear) {
+	font-weight: 800 !important; text-transform: uppercase !important;
+}
+
+/* Citaatstijlen om uit te kiezen (Stijlen in de zijbalk). Geen dunne rand: accent met kleur en vlak. */
+.wp-block-quote:is(.is-style-lp-accent, .is-style-lp-uitgelicht, .is-style-lp-groot) {
+	max-width: var(--wp--style--global--content-size, 100%); margin-inline: auto !important; margin-block: 2rem !important; border: 0; text-align: left; font-style: normal; box-sizing: border-box;
+}
+.wp-block-quote:is(.is-style-lp-accent, .is-style-lp-uitgelicht, .is-style-lp-groot)::after { display: none; }
+.wp-block-quote:is(.is-style-lp-accent, .is-style-lp-uitgelicht, .is-style-lp-groot) > p { margin: 0; }
+.wp-block-quote:is(.is-style-lp-accent, .is-style-lp-uitgelicht, .is-style-lp-groot) > p + p { margin-top: .75em; }
+.wp-block-quote:is(.is-style-lp-accent, .is-style-lp-uitgelicht, .is-style-lp-groot) cite {
+	display: block; margin-top: 1rem; font-size: .8rem; font-style: normal; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+}
+.wp-block-quote:is(.is-style-lp-accent, .is-style-lp-uitgelicht, .is-style-lp-groot) cite::before { content: "— "; }
+
+/* LP accent: lichtgrijs vlak met oranje balk links */
+.wp-block-quote.is-style-lp-accent {
+	padding: 1.25rem 1.5rem 1.25rem 1.75rem; background: var(--wp--preset--color--accent-5);
+	box-shadow: inset 6px 0 0 var(--wp--preset--color--accent-1); color: var(--wp--preset--color--contrast);
+	font-size: 1.1rem; line-height: 1.65;
+}
+.wp-block-quote.is-style-lp-accent::before { display: none; }
+.wp-block-quote.is-style-lp-accent cite { color: var(--wp--preset--color--accent-3); }
+
+/* LP uitgelicht: navy vlak, witte tekst, groot oranje aanhalingsteken, harde schaduw */
+.wp-block-quote.is-style-lp-uitgelicht {
+	padding: 2.25rem 2rem 1.75rem 4.25rem; background: var(--wp--preset--color--accent-3); color: #fff;
+	box-shadow: var(--wp--preset--shadow--lp-hard); font-size: 1.15rem; font-weight: 600; line-height: 1.6;
+}
+.wp-block-quote.is-style-lp-uitgelicht::before {
+	content: "\201C"; top: .9rem; left: 1.1rem; font-family: Georgia, serif; font-size: 4.5rem; line-height: 1; color: var(--wp--preset--color--accent-1);
+}
+.wp-block-quote.is-style-lp-uitgelicht a { color: #fff; }
+.wp-block-quote.is-style-lp-uitgelicht cite { color: var(--wp--preset--color--accent-1); }
+
+/* LP groot citaat: grote vette tekst met korte oranje streep erboven, zonder vlak */
+.wp-block-quote.is-style-lp-groot {
+	padding: 1.25rem 0 0; color: var(--wp--preset--color--accent-3);
+	font-family: Raleway, Arial, sans-serif; font-size: clamp(1.35rem, 1.1rem + 1vw, 1.8rem); font-weight: 800; line-height: 1.3;
+}
+.wp-block-quote.is-style-lp-groot::before {
+	content: ""; top: 0; left: 0; width: 64px; height: 6px; background: var(--wp--preset--color--accent-1);
+}
+.wp-block-quote.is-style-lp-groot cite { color: var(--wp--preset--color--accent-1); font-size: .85rem; }
+@media (max-width: 600px) {
+	.wp-block-quote.is-style-lp-uitgelicht { padding: 3.75rem 1.4rem 1.5rem; }
+}
+
+/* Kop met oranje streep links, zoals de tussenkoppen op de standpuntpagina's */
+:is(h1, h2, h3, h4, h5, h6).is-style-lp-streep { position: relative; padding-left: 18px; color: var(--wp--preset--color--accent-3); }
+:is(h1, h2, h3, h4, h5, h6).is-style-lp-streep::before {
+	content: ""; position: absolute; top: .12em; bottom: .12em; left: 0; width: 6px; background: var(--wp--preset--color--accent-1);
+}
 
 /* Klassen die in bestaande pagina-inhoud gebruikt worden */
 .cta-orange { background: var(--wp--preset--color--accent-1); color: #fff; text-transform: uppercase; padding: 1em; }
@@ -1149,12 +1207,12 @@ mark.lp-hl { background: rgba(246, 146, 26, .28); color: inherit; padding: 0 .1e
 	border-radius: 0 !important;
 	background: transparent !important;
 	color: var(--wp--preset--color--accent-2) !important;
-	font-family: inherit !important;
-	font-size: 1rem !important;
-	font-weight: 300 !important;
+	font-family: Raleway, Arial, sans-serif !important;
+	font-size: .85rem !important;
+	font-weight: 800 !important;
 	line-height: 1.7 !important;
-	letter-spacing: normal !important;
-	text-transform: none !important;
+	letter-spacing: .06em !important;
+	text-transform: uppercase !important;
 	text-decoration: none !important;
 	box-shadow: var(--wp--preset--shadow--lp-hard-small);
 	transition: background-color .15s, color .15s, border-color .15s;
@@ -1216,18 +1274,20 @@ mark.lp-hl { background: rgba(246, 146, 26, .28); color: inherit; padding: 0 .1e
 	margin: 0 0 1.25rem !important; font-family: Raleway, Arial, sans-serif !important; font-weight: 900 !important;
 	font-size: clamp(2rem, 1.4rem + 2vw, 3rem) !important; line-height: 1.05 !important; text-transform: uppercase; color: var(--wp--preset--color--contrast, #222);
 }
-.tribe-common .lp-events-tabs { display: flex; flex-wrap: wrap; gap: .6rem; }
+.tribe-common .lp-events-tabs { display: inline-flex; flex-wrap: wrap; border: 2px solid var(--wp--preset--color--accent-3); box-shadow: var(--wp--preset--shadow--lp-button); }
 .tribe-common a.lp-events-tabs__tab {
-	display: inline-flex !important; align-items: center; height: 42px; padding: 0 1.2rem !important; border: 1px solid var(--wp--preset--color--accent-2) !important;
-	color: var(--wp--preset--color--accent-2) !important; font-family: Raleway, Arial, sans-serif !important; font-size: 1rem !important; font-weight: 700 !important;
-	text-decoration: none !important; box-shadow: var(--wp--preset--shadow--lp-hard-small); transition: background-color .15s, color .15s;
+	display: inline-flex !important; align-items: center; height: 40px; padding: 0 1.3rem !important; border: 0 !important;
+	background: #fff; color: var(--wp--preset--color--accent-3) !important; font-family: Raleway, Arial, sans-serif !important; font-size: .85rem !important; font-weight: 800 !important; letter-spacing: .06em; text-transform: uppercase;
+	text-decoration: none !important; box-shadow: none; transition: background-color .15s, color .15s;
 }
+.tribe-common a.lp-events-tabs__tab + a.lp-events-tabs__tab { border-left: 2px solid var(--wp--preset--color--accent-3) !important; }
+.tribe-common a.lp-events-tabs__tab:hover:not(.is-active) { background: var(--wp--preset--color--accent-5) !important; color: var(--wp--preset--color--accent-3) !important; }
 .tribe-common a.lp-events-tabs__tab.is-active,
 .tribe-common a.lp-events-tabs__tab:hover,
 .tribe-common a.lp-events-tabs__tab:focus-visible { background: var(--wp--preset--color--accent-3) !important; border-color: var(--wp--preset--color--accent-3) !important; color: #fff !important; }
 
 /* Zoekbalk: donkere rand, alles verticaal gecentreerd */
-.tribe-common.tribe-events .tribe-events-c-events-bar { border: 2px solid var(--wp--preset--color--accent-3) !important; border-radius: 0 !important; box-shadow: var(--wp--preset--shadow--lp-hard-small); }
+.tribe-common.tribe-events .tribe-events-c-events-bar { border: 2px solid var(--wp--preset--color--accent-3) !important; border-radius: 0 !important; box-shadow: var(--wp--preset--shadow--lp-button); }
 .tribe-common.tribe-events .tribe-events-c-events-bar__search-container,
 .tribe-common.tribe-events .tribe-events-c-search,
 .tribe-common.tribe-events .tribe-events-c-search__input-group,
@@ -1237,7 +1297,7 @@ mark.lp-hl { background: rgba(246, 146, 26, .28); color: inherit; padding: 0 .1e
 .tribe-common.tribe-events .tribe-events-c-search .tribe-common-c-btn.tribe-events-c-search__button {
 	margin: 0 !important; align-self: center !important; height: 40px !important; padding: 0 18px !important; border-radius: 0 !important; line-height: 40px !important;
 	font-size: .8rem !important; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
-	box-shadow: var(--wp--preset--shadow--lp-hard-small) !important;
+	box-shadow: none !important;
 }
 
 /* Lijst / Maand als knoppen, zoals de paginering */
@@ -1247,8 +1307,11 @@ mark.lp-hl { background: rgba(246, 146, 26, .28); color: inherit; padding: 0 .1e
 .tribe-common.tribe-events .tribe-events-c-view-selector__list-item::after { display: none !important; }
 .tribe-common.tribe-events .tribe-events-c-view-selector__list-item-link {
 	display: inline-flex !important; align-items: center; height: 40px !important; padding: 0 .95rem !important;
-	border: 1px solid currentColor; color: var(--wp--preset--color--accent-2) !important; font-size: .95rem !important; font-weight: 700 !important; text-decoration: none !important;
+	border: 2px solid var(--wp--preset--color--accent-3); color: var(--wp--preset--color--accent-3) !important; font-size: .8rem !important; font-weight: 800 !important; letter-spacing: .06em; text-transform: uppercase; text-decoration: none !important;
 }
+.tribe-common.tribe-events .tribe-events-c-view-selector__list-item-link::after { display: none !important; }
+.tribe-common.tribe-events .tribe-events-c-view-selector__list { gap: 0 !important; }
+.tribe-common.tribe-events .tribe-events-c-view-selector__list-item + .tribe-events-c-view-selector__list-item .tribe-events-c-view-selector__list-item-link { border-left-width: 0; }
 .tribe-common.tribe-events .tribe-events-c-view-selector__list-item--active .tribe-events-c-view-selector__list-item-link,
 .tribe-common.tribe-events .tribe-events-c-view-selector__list-item-link:hover {
 	background: var(--wp--preset--color--accent-3); border-color: var(--wp--preset--color--accent-3); color: #fff !important;
@@ -1258,22 +1321,22 @@ mark.lp-hl { background: rgba(246, 146, 26, .28); color: inherit; padding: 0 .1e
 
 /* Navigatie: pijlen en Vandaag als vierkante knoppen, datumtitel in LP-stijl */
 .tribe-common.tribe-events .tribe-events-c-top-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.tribe-common.tribe-events .tribe-events-c-top-bar__nav-list { display: flex; gap: 6px; }
+.tribe-common.tribe-events .tribe-events-c-top-bar__nav-list { display: flex; gap: 0; }
+.tribe-common.tribe-events .tribe-events-c-top-bar__nav-list-item + .tribe-events-c-top-bar__nav-list-item .tribe-events-c-top-bar__nav-link { border-left-width: 0; }
 .tribe-common.tribe-events .tribe-events-c-top-bar__nav-link {
 	display: inline-flex !important; align-items: center; justify-content: center; width: 40px; height: 40px;
-	border: 1px solid var(--wp--preset--color--accent-2); color: var(--wp--preset--color--accent-2);
-	box-shadow: var(--wp--preset--shadow--lp-hard-small);
+	border: 2px solid var(--wp--preset--color--accent-3); color: var(--wp--preset--color--accent-3); box-sizing: border-box; box-shadow: none;
 }
 .tribe-common.tribe-events .tribe-events-c-top-bar__nav-link:hover:not([disabled]) { background: var(--wp--preset--color--accent-3); border-color: var(--wp--preset--color--accent-3); }
 .tribe-common.tribe-events .tribe-events-c-top-bar__nav-link:hover:not([disabled]) svg path { fill: #fff; }
-.tribe-common.tribe-events .tribe-events-c-top-bar__nav-link[disabled] { opacity: .35; box-shadow: none; }
+.tribe-common.tribe-events .tribe-events-c-top-bar__nav-link[disabled] { opacity: .3; border-color: var(--wp--preset--color--accent-6); }
 .tribe-common.tribe-events .tribe-events-c-top-bar__nav-link-icon-svg { width: 9px; height: 15px; }
-.tribe-common.tribe-events .tribe-events-c-top-bar__nav-link-icon-svg path { fill: var(--wp--preset--color--accent-2); }
+.tribe-common.tribe-events .tribe-events-c-top-bar__nav-link-icon-svg path { fill: var(--wp--preset--color--accent-3); }
 .tribe-common.tribe-events .tribe-events-c-top-bar__today-button {
-	display: inline-flex !important; align-items: center; height: 40px; margin: 0 !important; padding: 0 1rem !important;
-	border: 1px solid var(--wp--preset--color--accent-2) !important; border-radius: 0 !important; background: transparent !important;
-	color: var(--wp--preset--color--accent-2) !important; font-size: .95rem !important; font-weight: 700 !important; text-transform: none !important;
-	box-shadow: var(--wp--preset--shadow--lp-hard-small);
+	height: 40px; margin: 0 0 0 4px !important; padding: 0 1rem !important; box-sizing: border-box;
+	border: 2px solid var(--wp--preset--color--accent-3) !important; border-radius: 0 !important; background: transparent !important;
+	color: var(--wp--preset--color--accent-3) !important; font-size: .8rem !important; font-weight: 800 !important; letter-spacing: .06em; line-height: 36px !important; text-transform: uppercase !important;
+	box-shadow: none !important;
 }
 .tribe-common.tribe-events .tribe-events-c-top-bar__today-button:hover { background: var(--wp--preset--color--accent-3) !important; border-color: var(--wp--preset--color--accent-3) !important; color: #fff !important; }
 .tribe-common.tribe-events .tribe-events-c-top-bar__datepicker-button,
