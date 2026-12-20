@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const STEMLP2025_VERSION = '1.13.1';
+const STEMLP2025_VERSION = '1.13.2';
 
 require_once __DIR__ . '/includes/github-updater.php'; // Updates via GitHub-releases.
 
@@ -639,6 +639,51 @@ add_action(
 		} else {
 			notices.removeNotice( ID );
 		}
+	} );
+}() );
+JS
+		);
+
+		// Homepage en nieuwspagina: hun sjabloon bevat geen pagina-inhoud, dus wat je in de editor typte kwam nooit
+		// op de site. Open ze daarom met het sjabloon zichtbaar (zoals de bezoeker het ziet) en leg uit waar je wat aanpast.
+		$speciaal = array_filter(
+			array(
+				(int) get_option( 'page_on_front' )  => array( 'front-page', 'Homepage' ),
+				(int) get_option( 'page_for_posts' ) => array( 'home', 'Nieuws (Blog home)' ),
+			),
+			static fn( $v, $k ) => $k > 0,
+			ARRAY_FILTER_USE_BOTH
+		);
+		$sjablonen = array();
+		foreach ( $speciaal as $id => $info ) {
+			$sjablonen[ $id ] = array(
+				'naam' => $info[1],
+				'link' => admin_url( 'site-editor.php?p=' . rawurlencode( '/wp_template/' . get_stylesheet() . '//' . $info[0] ) . '&canvas=edit' ),
+			);
+		}
+		wp_add_inline_script( 'stemlp-2025-editor', 'window.lpSjabloonPaginas = ' . wp_json_encode( $sjablonen ) . ';', 'before' );
+		wp_add_inline_script(
+			'stemlp-2025-editor',
+			<<<'JS'
+( function () {
+	var data = window.wp && window.wp.data, lijst = window.lpSjabloonPaginas || {};
+	if ( ! data ) { return; }
+	var klaar = false;
+	var stop = data.subscribe( function () {
+		var editor = data.select( 'core/editor' );
+		if ( klaar || ! editor || ! editor.getCurrentPostId || ! editor.getCurrentPostId() ) { return; }
+		var info = lijst[ editor.getCurrentPostId() ];
+		klaar = true;
+		stop();
+		if ( ! info ) { return; }
+		if ( editor.getRenderingMode && editor.getRenderingMode() !== 'template-locked' ) {
+			data.dispatch( 'core/editor' ).setRenderingMode( 'template-locked' );
+		}
+		data.dispatch( 'core/notices' ).createNotice(
+			'info',
+			'Wat je hieronder ziet is de pagina zoals bezoekers hem zien. Deze pagina wordt helemaal door het sjabloon "' + info.naam + '" gevuld: nieuws, evenementen en video’s verschijnen vanzelf zodra je ze onder Berichten, Evenementen of YouTube-video’s publiceert. Tekst die je hier zelf typt komt niet op de site. Vaste teksten, knoppen en de indeling pas je aan in het sjabloon.',
+			{ id: 'lp-sjabloonpagina', isDismissible: false, actions: [ { label: 'Sjabloon bewerken', url: info.link } ] }
+		);
 	} );
 }() );
 JS
