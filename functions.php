@@ -690,3 +690,17 @@ JS
 		);
 	}
 );
+
+/* Homepage en nieuwspagina standaard openen met het sjabloon zichtbaar (aanvulling op het editorscript hierboven). */
+add_filter(
+	'block_editor_settings_all',
+	static function ( array $settings, $context ): array {
+		$post = $context->post ?? null;
+		if ( $post instanceof WP_Post && in_array( (int) $post->ID, array( (int) get_option( 'page_on_front' ), (int) get_option( 'page_for_posts' ) ), true ) && $post->ID > 0 ) {
+			$settings['defaultRenderingMode'] = 'template-locked';
+		}
+		return $settings;
+	},
+	10,
+	2
+);
