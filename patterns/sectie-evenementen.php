@@ -14,6 +14,8 @@ defined( 'ABSPATH' ) || exit;
 <h2 class="wp-block-heading has-text-align-center">Evenementen</h2>
 <!-- /wp:heading -->
 
+<!-- wp:template-part {"slug":"evenementen-inleiding"} /-->
+
 <!-- wp:lp/evenementen {"count": 3} /-->
 
 <!-- wp:buttons {"layout": {"type": "flex", "justifyContent": "center"}} -->

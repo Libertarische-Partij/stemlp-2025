@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const STEMLP2025_VERSION = '1.13.2';
+const STEMLP2025_VERSION = '1.13.3';
 
 require_once __DIR__ . '/includes/github-updater.php'; // Updates via GitHub-releases.
 
@@ -453,6 +453,10 @@ add_action(
 		echo '<div class="lp-events-intro">';
 		echo '<p class="is-style-lp-label">Agenda</p>';
 		echo '<h1 class="lp-events-intro__title">' . esc_html( $past ? 'Afgelopen evenementen' : 'Evenementen' ) . '</h1>';
+		// Inleiding: dezelfde tekst als op de homepage, te bewerken als sjabloononderdeel "Evenementen: inleiding".
+		if ( function_exists( 'block_template_part' ) ) {
+			block_template_part( 'evenementen-inleiding' );
+		}
 		echo '<nav class="lp-events-tabs" aria-label="Aankomende of afgelopen evenementen">';
 		foreach ( $tabs as $tab ) {
 			printf(
