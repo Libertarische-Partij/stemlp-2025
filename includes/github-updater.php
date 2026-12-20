@@ -20,7 +20,7 @@ if ( ! class_exists( 'LP_GitHub_Updater_2' ) ) {
 
 	final class LP_GitHub_Updater_2 {
 
-		private const CACHE = 6 * HOUR_IN_SECONDS;
+		private const CACHE = 10 * MINUTE_IN_SECONDS; // Kort, zodat een nieuwe release binnen 10 minuten onder Updates verschijnt.
 
 		public static function init(): void {
 			static $done = false;
@@ -81,7 +81,7 @@ if ( ! class_exists( 'LP_GitHub_Updater_2' ) ) {
 				);
 			}
 			// Bij een fout kort bewaren, zodat de site GitHub niet bij elke pagina opnieuw vraagt.
-			set_site_transient( $key, $out, $out['version'] ? self::CACHE : HOUR_IN_SECONDS );
+			set_site_transient( $key, $out, $out['version'] ? self::CACHE : 30 * MINUTE_IN_SECONDS );
 			return $out['version'] ? $out : null;
 		}
 
