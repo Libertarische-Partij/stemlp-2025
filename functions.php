@@ -40,6 +40,7 @@ add_action(
 
 		// Blokstijlen die redacteuren zelf kunnen kiezen in de editor (zijbalk > Stijlen).
 		register_block_style( 'core/paragraph', array( 'name' => 'lp-label', 'label' => 'LP label' ) );
+		register_block_style( 'core/paragraph', array( 'name' => 'lp-inleiding', 'label' => 'LP inleiding' ) );
 		register_block_style( 'core/group', array( 'name' => 'lp-callout', 'label' => 'LP kader' ) );
 		register_block_style( 'core/button', array( 'name' => 'lp-orange', 'label' => 'LP oranje' ) );
 		register_block_style( 'core/button', array( 'name' => 'lp-white', 'label' => 'LP wit' ) );

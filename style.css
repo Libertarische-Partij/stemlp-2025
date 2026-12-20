@@ -1121,7 +1121,11 @@ header .wp-block-buttons > .wp-block-button { margin-bottom: 0; }
 
 /* ---- Pijlerpagina: intro naast de afbeelding (bovenaan uitgelijnd), daaronder de volledige inhoud ---- */
 .lp-pijler-head { align-items: flex-start !important; }
-.lp-pijler-lead p { margin: 0; font-size: clamp(1.15rem, 1rem + .5vw, 1.35rem); line-height: 1.6; font-weight: 600; color: var(--wp--preset--color--accent-3); }
+.lp-pijler-lead p,
+p.is-style-lp-inleiding { margin-block: 0; font-size: clamp(1.15rem, 1rem + .5vw, 1.35rem) !important; line-height: 1.6; font-weight: 600; color: var(--wp--preset--color--accent-3); }
+/* Blokstijl "LP inleiding" (zoals de beschrijving op standpuntpagina's), los te kiezen bij elke paragraaf */
+p.is-style-lp-inleiding { margin-block: 0 1.5rem !important; }
+:is(.has-accent-3-background-color, .has-lp-navy-light-background-color, .has-lp-footer-background-color, .has-contrast-background-color, .has-accent-2-background-color, .has-lp-blue-background-color) p.is-style-lp-inleiding { color: #fff; }
 .lp-pijler-body { margin-top: 3rem; }
 .lp-pijler-body:empty, .lp-pijler-body > p:empty { display: none; }
 @media (max-width: 781px) { .lp-pijler-head > .wp-block-column:last-child { order: -1; } }
@@ -1701,7 +1705,7 @@ ol.wp-block-list[type="I"]:is(.is-style-lp-genummerd, .is-style-lp-stappen) > li
 .lp-paginahero:is(.has-base-background-color, .has-accent-5-background-color, .has-accent-6-background-color) .lp-pijler-hero__slogan { background: var(--wp--preset--color--accent-3); color: #fff; }
 /* Op oranje valt het oranje label weg: dan navy met witte letters */
 .lp-paginahero.has-accent-1-background-color .is-style-lp-label { background: var(--wp--preset--color--accent-3) !important; color: #fff !important; }
-/* Op rood en grijs een witte onderstreping in de slogan in plaats van oranje */
+/* Op rood en oranje een navy onderstreping in de slogan in plaats van oranje */
 .lp-paginahero:is(.has-lp-red-background-color, .has-accent-1-background-color) .lp-pijler-hero__slogan u { text-decoration-color: var(--wp--preset--color--accent-3); }
 /* Editor, sjabloon "Pagina geen titel": de (niet getoonde) titel bovenaan klein en grijs, zodat hij niet dubbel lijkt */
 body.lp-zonder-titel .editor-post-title,
