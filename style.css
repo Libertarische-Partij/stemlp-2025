@@ -3,7 +3,7 @@ Theme Name:   StemLP 2025
 Description:  Child thema van Twenty Twenty-Five voor de Libertaire Partij. Neemt de huisstijl van het oude StemLP-thema over (kleuren, Raleway, harde schaduwen, hoofdletterkoppen). Werkt samen met de plugin LP Core.
 Author:       Libertaire Partij
 Template:     twentytwentyfive
-Version:      1.12.9
+Version:      1.13.0
 Update URI:   https://github.com/Libertarische-Partij/stemlp-2025
 Requires at least: 6.7
 Requires PHP: 8.1
@@ -1121,7 +1121,11 @@ header .wp-block-buttons > .wp-block-button { margin-bottom: 0; }
 
 /* ---- Pijlerpagina: intro naast de afbeelding (bovenaan uitgelijnd), daaronder de volledige inhoud ---- */
 .lp-pijler-head { align-items: flex-start !important; }
-.lp-pijler-lead p { margin: 0; font-size: clamp(1.15rem, 1rem + .5vw, 1.35rem); line-height: 1.6; font-weight: 600; color: var(--wp--preset--color--accent-3); }
+.lp-pijler-lead p,
+p.is-style-lp-inleiding { margin-block: 0; font-size: clamp(1.15rem, 1rem + .5vw, 1.35rem) !important; line-height: 1.6; font-weight: 600; color: var(--wp--preset--color--accent-3); }
+/* Blokstijl "LP inleiding" (zoals de beschrijving op standpuntpagina's), los te kiezen bij elke paragraaf */
+p.is-style-lp-inleiding { margin-block: 0 1.5rem !important; }
+:is(.has-accent-3-background-color, .has-lp-navy-light-background-color, .has-lp-footer-background-color, .has-contrast-background-color, .has-accent-2-background-color, .has-lp-blue-background-color) p.is-style-lp-inleiding { color: #fff; }
 .lp-pijler-body { margin-top: 3rem; }
 .lp-pijler-body:empty, .lp-pijler-body > p:empty { display: none; }
 @media (max-width: 781px) { .lp-pijler-head > .wp-block-column:last-child { order: -1; } }
@@ -1688,3 +1692,24 @@ ol.wp-block-list[type="I"]:is(.is-style-lp-genummerd, .is-style-lp-stappen) > li
 /* Zonder opsommingsteken */
 .wp-block-list.is-style-lp-geen > li { margin: .35em 0; }
 
+/* Paginakop (patronen "Paginakop met titel en slogan"): zoals de standpuntpagina's, met een achtergrond uit
+   de themakleuren. De tekstkleuren volgen de achtergrond: wit op donker, navy op licht en op oranje. */
+.lp-paginahero { --lp-hero-tekst: #fff; color: var(--lp-hero-tekst); margin-block: 0 !important; }
+.lp-paginahero:not(.has-background) { background: var(--wp--preset--color--accent-2); }
+.lp-paginahero:is(.has-base-background-color, .has-accent-1-background-color, .has-accent-5-background-color, .has-accent-6-background-color) { --lp-hero-tekst: var(--wp--preset--color--accent-3); }
+.lp-paginahero .lp-pijler-hero__title { color: var(--lp-hero-tekst) !important; }
+.lp-paginahero .lp-pijler-hero__img { margin: 0; }
+.lp-paginahero .lp-pijler-hero__in:not(:has(.lp-pijler-hero__img img, .lp-pijler-hero__img .components-placeholder, .lp-pijler-hero__img .wp-block-post-featured-image__placeholder)) { grid-template-columns: minmax(0, 1fr); }
+.lp-paginahero .lp-pijler-hero__in:not(:has(.lp-pijler-hero__img img)) .lp-pijler-hero__text { padding-bottom: 64px; }
+/* Op een lichte achtergrond is een wit slogankader onzichtbaar: dan navy met witte letters */
+.lp-paginahero:is(.has-base-background-color, .has-accent-5-background-color, .has-accent-6-background-color) .lp-pijler-hero__slogan { background: var(--wp--preset--color--accent-3); color: #fff; }
+/* Op oranje valt het oranje label weg: dan navy met witte letters */
+.lp-paginahero.has-accent-1-background-color .is-style-lp-label { background: var(--wp--preset--color--accent-3) !important; color: #fff !important; }
+/* Op rood en oranje een navy onderstreping in de slogan in plaats van oranje */
+.lp-paginahero:is(.has-lp-red-background-color, .has-accent-1-background-color) .lp-pijler-hero__slogan u { text-decoration-color: var(--wp--preset--color--accent-3); }
+/* Editor, sjabloon "Pagina geen titel": de (niet getoonde) titel bovenaan klein en grijs, zodat hij niet dubbel lijkt */
+body.lp-zonder-titel .editor-post-title,
+body.lp-zonder-titel .editor-post-title__input {
+	font-size: 1rem !important; font-weight: 600 !important; color: #686868 !important;
+	text-transform: none !important; letter-spacing: 0 !important; border-left: 4px dashed #b3b3b3; padding-left: 10px !important;
+}
