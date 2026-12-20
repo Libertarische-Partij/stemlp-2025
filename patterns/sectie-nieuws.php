@@ -14,6 +14,8 @@ defined( 'ABSPATH' ) || exit;
 <h2 class="wp-block-heading has-text-align-center">Nieuws</h2>
 <!-- /wp:heading -->
 
+<!-- wp:template-part {"slug":"nieuws-inleiding"} /-->
+
 <!-- wp:query {"queryId":11,"query":{"perPage":3,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":false},"className":"lp-news"} -->
 <div class="wp-block-query lp-news"><!-- wp:post-template {"layout":{"type":"grid","columnCount":3}} -->
 <!-- wp:group {"tagName":"article","className":"lp-news-card","layout":{"type":"default"}} -->

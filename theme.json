@@ -417,6 +417,11 @@
 			"name": "evenementen-inleiding",
 			"title": "Evenementen: inleiding (homepage en agenda)",
 			"area": "uncategorized"
+		},
+		{
+			"name": "nieuws-inleiding",
+			"title": "Nieuws: inleiding (homepage en nieuwspagina)",
+			"area": "uncategorized"
 		}
 	]
 }

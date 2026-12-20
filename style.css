@@ -1721,3 +1721,6 @@ body.lp-zonder-titel .editor-post-title__input {
 /* Inleiding bij evenementen (sjabloononderdeel "Evenementen: inleiding"): op de homepage gecentreerd onder de kop, in de agenda onder de titel */
 .lp-events-lead { max-width: 46rem; margin: 0 auto 1.75rem !important; text-align: center; font-size: 1.05rem; line-height: 1.6; color: var(--wp--preset--color--contrast); }
 .tribe-common .lp-events-intro .lp-events-lead { margin: 0 0 1.25rem !important; text-align: left; font-family: Raleway, Arial, sans-serif !important; font-size: 1.05rem !important; line-height: 1.6 !important; color: var(--wp--preset--color--contrast) !important; }
+/* Inleiding bij nieuws (sjabloononderdeel "Nieuws: inleiding"): op de homepage gecentreerd, op de nieuwspagina links onder de titel */
+.lp-news-lead { max-width: 46rem; margin: 0 auto 1.75rem !important; text-align: center; font-size: 1.05rem; line-height: 1.6; color: var(--wp--preset--color--contrast); }
+.lp-page-intro .lp-news-lead { margin: 0 0 1.25rem !important; text-align: left; }
