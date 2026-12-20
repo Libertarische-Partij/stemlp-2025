@@ -858,6 +858,9 @@ input[type="submit"], input[type="button"], button.gform_button, .gform_wrapper 
 .gform_wrapper .gfield :is(input, select, textarea):is(.small, .medium, .large) { width: 100% !important; max-width: 100% !important; }
 .gform_wrapper .gfield textarea { font-size: 1rem !important; line-height: 1.5 !important; }
 .gform_wrapper ::placeholder { color: #686868 !important; opacity: 1 !important; }
+.gform_wrapper :is(.ginput_product_price, .ginput_total, .ginput_shipping_price) { color: var(--wp--preset--color--accent-3) !important; font-weight: 700; }
+/* Editor: de uitgelichte afbeelding van een evenement liep buiten het canvas (horizontale scrollbalk) */
+.tribe-editor__featured-image img { max-width: 100%; height: auto; }
 
 @media (max-width: 781px) {
 	.lp-contact-form, .lp-contact-details { padding: 22px 20px; }
