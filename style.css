@@ -1688,8 +1688,21 @@ ol.wp-block-list[type="I"]:is(.is-style-lp-genummerd, .is-style-lp-stappen) > li
 /* Zonder opsommingsteken */
 .wp-block-list.is-style-lp-geen > li { margin: .35em 0; }
 
-/* Hero op de uitgelichte afbeelding: zonder afbeelding blijft de banner volledig donkerblauw */
-.lp-hero:not(:has(.wp-block-cover__image-background)) > .wp-block-cover__background { opacity: 1 !important; }
+/* Paginakop (patronen "Paginakop met titel en slogan"): zoals de standpuntpagina's, met een achtergrond uit
+   de themakleuren. De tekstkleuren volgen de achtergrond: wit op donker, navy op licht en op oranje. */
+.lp-paginahero { --lp-hero-tekst: #fff; color: var(--lp-hero-tekst); margin-block: 0 !important; }
+.lp-paginahero:not(.has-background) { background: var(--wp--preset--color--accent-2); }
+.lp-paginahero:is(.has-base-background-color, .has-accent-1-background-color, .has-accent-5-background-color, .has-accent-6-background-color) { --lp-hero-tekst: var(--wp--preset--color--accent-3); }
+.lp-paginahero .lp-pijler-hero__title { color: var(--lp-hero-tekst) !important; }
+.lp-paginahero .lp-pijler-hero__img { margin: 0; }
+.lp-paginahero .lp-pijler-hero__in:not(:has(.lp-pijler-hero__img img, .lp-pijler-hero__img .components-placeholder, .lp-pijler-hero__img .wp-block-post-featured-image__placeholder)) { grid-template-columns: minmax(0, 1fr); }
+.lp-paginahero .lp-pijler-hero__in:not(:has(.lp-pijler-hero__img img)) .lp-pijler-hero__text { padding-bottom: 64px; }
+/* Op een lichte achtergrond is een wit slogankader onzichtbaar: dan navy met witte letters */
+.lp-paginahero:is(.has-base-background-color, .has-accent-5-background-color, .has-accent-6-background-color) .lp-pijler-hero__slogan { background: var(--wp--preset--color--accent-3); color: #fff; }
+/* Op oranje valt het oranje label weg: dan navy met witte letters */
+.lp-paginahero.has-accent-1-background-color .is-style-lp-label { background: var(--wp--preset--color--accent-3) !important; color: #fff !important; }
+/* Op rood en grijs een witte onderstreping in de slogan in plaats van oranje */
+.lp-paginahero:is(.has-lp-red-background-color, .has-accent-1-background-color) .lp-pijler-hero__slogan u { text-decoration-color: var(--wp--preset--color--accent-3); }
 /* Editor, sjabloon "Pagina geen titel": de (niet getoonde) titel bovenaan klein en grijs, zodat hij niet dubbel lijkt */
 body.lp-zonder-titel .editor-post-title,
 body.lp-zonder-titel .editor-post-title__input {

@@ -608,7 +608,7 @@ add_filter(
 /**
  * Editor: bij het sjabloon "Pagina geen titel" staat de titel boven in de editor, maar niet op de site.
  * Dat gaf een dubbele titel naast een hero. De titel wordt dan klein en grijs getoond, met een melding
- * dat hij in de hero hoort (de patronen "Hero met paginatitel ..." tonen hem daar).
+ * dat hij in de hero hoort (de patronen "Paginakop met titel en slogan ..." tonen hem daar).
  */
 add_action(
 	'enqueue_block_editor_assets',
@@ -634,7 +634,7 @@ add_action(
 		vorige = zonder;
 		var notices = data.dispatch( 'core/notices' );
 		if ( zonder ) {
-			notices.createNotice( 'info', 'Sjabloon "Pagina geen titel": de titel bovenaan wordt niet op de site getoond. Gebruik een van de patronen "Hero met paginatitel en tekst" (met of zonder uitgelichte afbeelding) om de titel in een banner te tonen.', { id: ID, isDismissible: true } );
+			notices.createNotice( 'info', 'Sjabloon "Pagina geen titel": de titel bovenaan wordt niet op de site getoond. Gebruik het patroon "Paginakop met titel en slogan" (met of zonder uitgelichte afbeelding) om de titel bovenaan de pagina te tonen.', { id: ID, isDismissible: true } );
 		} else {
 			notices.removeNotice( ID );
 		}
