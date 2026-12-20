@@ -412,6 +412,11 @@
 			"name": "kader-meer-standpunten",
 			"title": "Kader: Meer standpunten (losse standpunten)",
 			"area": "uncategorized"
+		},
+		{
+			"name": "evenementen-inleiding",
+			"title": "Evenementen: inleiding (homepage en agenda)",
+			"area": "uncategorized"
 		}
 	]
 }
