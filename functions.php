@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const STEMLP2025_VERSION = '1.12.9';
+const STEMLP2025_VERSION = '1.13.0';
 
 require_once __DIR__ . '/includes/github-updater.php'; // Updates via GitHub-releases.
 
@@ -602,5 +602,45 @@ add_filter(
 	'render_block_core/search',
 	static function ( string $html ): string {
 		return preg_match( '/<form\b[^>]*aria-label=/i', $html ) ? $html : (string) preg_replace( '/<form\b/i', '<form aria-label="Zoeken op de site"', $html, 1 );
+	}
+);
+
+/**
+ * Editor: bij het sjabloon "Pagina geen titel" staat de titel boven in de editor, maar niet op de site.
+ * Dat gaf een dubbele titel naast een hero. De titel wordt dan klein en grijs getoond, met een melding
+ * dat hij in de hero hoort (de patronen "Hero met paginatitel ..." tonen hem daar).
+ */
+add_action(
+	'enqueue_block_editor_assets',
+	static function (): void {
+		wp_register_script( 'stemlp-2025-editor', false, array( 'wp-data', 'wp-notices', 'wp-editor' ), STEMLP2025_VERSION, true );
+		wp_enqueue_script( 'stemlp-2025-editor' );
+		wp_add_inline_script(
+			'stemlp-2025-editor',
+			<<<'JS'
+( function () {
+	var data = window.wp && window.wp.data;
+	if ( ! data ) { return; }
+	var ID = 'lp-zonder-titel', vorige = null;
+	data.subscribe( function () {
+		var editor = data.select( 'core/editor' );
+		if ( ! editor || ! editor.getCurrentPostType ) { return; }
+		var zonder = editor.getEditedPostAttribute( 'template' ) === 'page-no-title';
+		var frame = document.querySelector( 'iframe[name="editor-canvas"]' );
+		var docs = [ document ];
+		try { if ( frame && frame.contentDocument ) { docs.push( frame.contentDocument ); } } catch ( e ) {}
+		docs.forEach( function ( d ) { if ( d.body && d.body.classList.contains( ID ) !== zonder ) { d.body.classList.toggle( ID, zonder ); } } );
+		if ( zonder === vorige ) { return; }
+		vorige = zonder;
+		var notices = data.dispatch( 'core/notices' );
+		if ( zonder ) {
+			notices.createNotice( 'info', 'Sjabloon "Pagina geen titel": de titel bovenaan wordt niet op de site getoond. Gebruik een van de patronen "Hero met paginatitel en tekst" (met of zonder uitgelichte afbeelding) om de titel in een banner te tonen.', { id: ID, isDismissible: true } );
+		} else {
+			notices.removeNotice( ID );
+		}
+	} );
+}() );
+JS
+		);
 	}
 );
