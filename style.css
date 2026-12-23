@@ -1762,7 +1762,10 @@ body.lp-zonder-titel .editor-post-title__input {
 /* Breed scherm: drie kaarten naast elkaar */
 @media (min-width: 1024px) {
 	.single-tribe_events #tribe-events-content.tribe-events-single { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-	.single-tribe_events #tribe-events-content :is(.tribe-events-event-image, .tribe-events-event-meta, .tribe-block__venue) { grid-column: auto !important; }
+	.single-tribe_events #tribe-events-content :is(.tribe-events-event-image, .tribe-events-event-meta, .tribe-block__venue) { grid-column: auto !important; align-self: stretch; }
+	/* Geen aparte locatiekaart: de gegevenskaart neemt twee kolommen */
+	.single-tribe_events #tribe-events-content.tribe-events-single:not(:has(.tribe-block__venue, .tribe-events-event-meta.secondary)) .tribe-events-event-meta.primary { grid-column: span 2 !important; }
+	.single-tribe_events #tribe-events-content.tribe-events-single:not(:has(.tribe-block__venue, .tribe-events-event-meta.secondary)) .tribe-events-event-meta.primary { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; align-content: start; }
 }
 /* Middelbreed: afbeelding over de volle breedte, gegevens en locatie naast elkaar */
 @media (min-width: 782px) and (max-width: 1023px) {
