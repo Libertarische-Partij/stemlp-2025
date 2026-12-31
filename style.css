@@ -3,7 +3,7 @@ Theme Name:   StemLP 2025
 Description:  Child thema van Twenty Twenty-Five voor de Libertaire Partij. Neemt de huisstijl van het oude StemLP-thema over (kleuren, Raleway, harde schaduwen, hoofdletterkoppen). Werkt samen met de plugin LP Core.
 Author:       Libertaire Partij
 Template:     twentytwentyfive
-Version:      1.13.9
+Version:      1.13.10
 Update URI:   https://github.com/Libertarische-Partij/stemlp-2025
 Requires at least: 6.7
 Requires PHP: 8.1
@@ -1769,8 +1769,8 @@ body.lp-zonder-titel .editor-post-title__input {
 	.single-tribe_events #tribe-events-content.tribe-events-single { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 	.single-tribe_events #tribe-events-content :is(.tribe-events-event-image, .tribe-events-event-meta, .tribe-block__venue) { grid-column: auto !important; align-self: stretch; }
 	/* Geen aparte locatiekaart: de gegevenskaart neemt twee kolommen */
-	.single-tribe_events #tribe-events-content.tribe-events-single:not(:has(.tribe-block__venue, .tribe-events-event-meta.secondary)) .tribe-events-event-meta.primary { grid-column: span 2 !important; }
-	.single-tribe_events #tribe-events-content.tribe-events-single:not(:has(.tribe-block__venue, .tribe-events-event-meta.secondary)) .tribe-events-event-meta.primary { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; align-content: start; }
+	.single-tribe_events #tribe-events-content.tribe-events-single:not(:has(.tribe-block__venue > *, .tribe-events-event-meta.secondary)) .tribe-events-event-meta.primary { grid-column: span 2 !important; }
+	.single-tribe_events #tribe-events-content.tribe-events-single:not(:has(.tribe-block__venue > *, .tribe-events-event-meta.secondary)) .tribe-events-event-meta.primary { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; align-content: start; }
 }
 /* Middelbreed: afbeelding over de volle breedte, gegevens en locatie naast elkaar */
 @media (min-width: 782px) and (max-width: 1023px) {
@@ -1796,4 +1796,11 @@ body.lp-zonder-titel .editor-post-title__input {
    blokstijlen LP oranje en LP wit en een zelfgekozen tekstkleur gaan nog steeds voor. */
 .tribe-events-single a:is(.wp-block-button__link, .wp-block-file__button):is(:link, :visited, :hover, :focus, :active) {
 	color: var(--wp--preset--color--base);
+}
+
+/* ==== Evenement zonder locatie (bijv. online): geen leeg derde vak ==============================
+   Het locatieblok van The Events Calendar tekent ook zonder locatie een lege div. */
+.single-tribe_events #tribe-events-content .tribe-block__venue:not(:has(> *)) { display: none !important; }
+@media (min-width: 782px) and (max-width: 1023px) {
+	.single-tribe_events #tribe-events-content.tribe-events-single:not(:has(.tribe-block__venue > *, .tribe-events-event-meta.secondary)) .tribe-events-event-meta.primary { grid-column: 1 / -1 !important; }
 }
