@@ -3,7 +3,7 @@ Theme Name:   StemLP 2025
 Description:  Child thema van Twenty Twenty-Five voor de Libertaire Partij. Neemt de huisstijl van het oude StemLP-thema over (kleuren, Raleway, harde schaduwen, hoofdletterkoppen). Werkt samen met de plugin LP Core.
 Author:       Libertaire Partij
 Template:     twentytwentyfive
-Version:      1.13.7
+Version:      1.13.8
 Update URI:   https://github.com/Libertarische-Partij/stemlp-2025
 Requires at least: 6.7
 Requires PHP: 8.1
@@ -1778,4 +1778,15 @@ body.lp-zonder-titel .editor-post-title__input {
 	.single-tribe_events #tribe-events-content .tribe-events-event-image { grid-column: 1 / -1 !important; }
 	.single-tribe_events #tribe-events-content .tribe-events-event-image img { max-height: 420px; }
 	.single-tribe_events #tribe-events-content :is(.tribe-events-event-meta, .tribe-block__venue) { grid-column: auto !important; }
+}
+
+/* ==== Mobiel: foto bovenaan een evenement of nieuwsbericht nooit hoger dan 4:3 =================
+   Staande foto's vulden anders het hele scherm. De uitsnede ligt iets boven het midden, waar bij
+   foto's van mensen meestal de gezichten zijn. */
+@media (max-width: 781px) {
+	.single-tribe_events #tribe-events-content .tribe-events-event-image img,
+	.lp-post-hero .lp-post-hero__img img {
+		width: 100% !important; height: auto !important; min-height: 0; max-height: none !important;
+		aspect-ratio: 4 / 3 !important; object-fit: cover !important; object-position: 50% 30%;
+	}
 }
