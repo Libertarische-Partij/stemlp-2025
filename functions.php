@@ -435,7 +435,7 @@ add_action(
 );
 
 /*
- * Evenementen (The Events Calendar): een kop en tabs "Aankomend / Afgelopen" boven de zoekbalk.
+ * Evenementen (The Events Calendar): een kop, tabs "Aankomend / Afgelopen" en de knop "Abonneer op kalender" boven de zoekbalk.
  * Staat in de weergave zelf, zodat hij ook goed blijft als de agenda zonder herladen wisselt.
  */
 add_action(
@@ -457,7 +457,7 @@ add_action(
 		if ( function_exists( 'block_template_part' ) ) {
 			block_template_part( 'evenementen-inleiding' );
 		}
-		echo '<nav class="lp-events-tabs" aria-label="Aankomende of afgelopen evenementen">';
+		echo '<div class="lp-events-intro__acties"><nav class="lp-events-tabs" aria-label="Aankomende of afgelopen evenementen">';
 		foreach ( $tabs as $tab ) {
 			printf(
 				'<a class="lp-events-tabs__tab%s" href="%s" data-js="tribe-events-view-link"%s>%s</a>',
@@ -467,10 +467,31 @@ add_action(
 				esc_html( $tab[0] )
 			);
 		}
-		echo '</nav></div>';
+		echo '</nav>';
+		// De knop van The Events Calendar zelf, hier in plaats van onderaan.
+		if ( is_object( $template ) && method_exists( $template, 'template' ) ) {
+			$template->template( 'components/ical-link' );
+			stemlp2025_abonneerknop_getoond( true );
+		}
+		echo '</div></div>';
 	},
 	10,
 	3
+);
+
+/** Of "Abonneer op kalender" al boven aan de agenda staat. */
+function stemlp2025_abonneerknop_getoond( ?bool $zet = null ): bool {
+	static $getoond = false;
+	if ( null !== $zet ) {
+		$getoond = $zet;
+	}
+	return $getoond;
+}
+
+/* Dezelfde knop onderaan de agenda weglaten als hij bovenaan staat. */
+add_filter(
+	'tribe_template_pre_html:events/v2/components/ical-link',
+	static fn( $html ) => stemlp2025_abonneerknop_getoond() ? '' : $html
 );
 
 /*

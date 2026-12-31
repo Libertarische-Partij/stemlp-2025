@@ -3,7 +3,7 @@ Theme Name:   StemLP 2025
 Description:  Child thema van Twenty Twenty-Five voor de Libertaire Partij. Neemt de huisstijl van het oude StemLP-thema over (kleuren, Raleway, harde schaduwen, hoofdletterkoppen). Werkt samen met de plugin LP Core.
 Author:       Libertaire Partij
 Template:     twentytwentyfive
-Version:      1.13.10
+Version:      1.13.11
 Update URI:   https://github.com/Libertarische-Partij/stemlp-2025
 Requires at least: 6.7
 Requires PHP: 8.1
@@ -1339,7 +1339,8 @@ mark.lp-hl { background: rgba(246, 146, 26, .28); color: inherit; padding: 0 .1e
 
 /* Zoekbalk: donkere rand, alles verticaal gecentreerd */
 .tribe-common.tribe-events .tribe-events-c-events-bar { border: 2px solid var(--wp--preset--color--accent-3) !important; border-radius: 0 !important; box-shadow: var(--wp--preset--shadow--lp-button); }
-.tribe-common.tribe-events .tribe-events-c-events-bar__search-container,
+/* Alleen op breed scherm: op smal scherm is dit een paneel dat pas opent met het vergrootglas */
+.tribe-common--breakpoint-medium.tribe-common.tribe-events .tribe-events-c-events-bar__search-container,
 .tribe-common.tribe-events .tribe-events-c-search,
 .tribe-common.tribe-events .tribe-events-c-search__input-group,
 .tribe-common.tribe-events .tribe-events-c-events-bar__views { display: flex; align-items: center; }
@@ -1367,7 +1368,8 @@ mark.lp-hl { background: rgba(246, 146, 26, .28); color: inherit; padding: 0 .1e
 .tribe-common.tribe-events .tribe-events-c-view-selector__list-item-link:hover {
 	background: var(--wp--preset--color--accent-3); border-color: var(--wp--preset--color--accent-3); color: #fff !important;
 }
-.tribe-common.tribe-events .tribe-events-c-view-selector__list-item-link * { color: inherit !important; }
+.tribe-common.tribe-events .tribe-events-c-view-selector__list-item-link * { color: inherit !important; font: inherit !important; letter-spacing: inherit; }
+.tribe-common.tribe-events :is(.tribe-events-c-view-selector__list-item-link, .tribe-events-c-view-selector__content, .tribe-events-c-view-selector__button) { border-radius: 0 !important; }
 .tribe-common.tribe-events .tribe-events-c-view-selector__list-item-icon { display: none; }
 
 /* Navigatie: pijlen en Vandaag als vierkante knoppen, datumtitel in LP-stijl */
@@ -1803,4 +1805,54 @@ body.lp-zonder-titel .editor-post-title__input {
 .single-tribe_events #tribe-events-content .tribe-block__venue:not(:has(> *)) { display: none !important; }
 @media (min-width: 782px) and (max-width: 1023px) {
 	.single-tribe_events #tribe-events-content.tribe-events-single:not(:has(.tribe-block__venue > *, .tribe-events-event-meta.secondary)) .tribe-events-event-meta.primary { grid-column: 1 / -1 !important; }
+}
+
+/* ==== Agenda: "Abonneer op kalender" boven aan de pagina, naast Aankomend / Afgelopen =========== */
+.tribe-common .lp-events-intro__acties { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+.tribe-common .lp-events-intro__acties .tribe-events-c-subscribe-dropdown__container { width: auto; margin: 0; }
+.tribe-common .lp-events-intro__acties .tribe-events-c-subscribe-dropdown { position: relative; }
+.tribe-common .lp-events-intro__acties .tribe-events-c-subscribe-dropdown__button {
+	display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+	width: auto; min-width: 250px; height: 44px; margin: 0 !important; padding: 0 1.25rem !important;
+}
+.tribe-common .tribe-events-c-subscribe-dropdown__button .tribe-events-c-subscribe-dropdown__button-text { font: inherit !important; letter-spacing: inherit; text-transform: inherit !important; }
+.tribe-common .lp-events-intro__acties .tribe-events-c-subscribe-dropdown__list { border-radius: 0; }
+.tribe-common .lp-events-intro__acties .tribe-events-c-subscribe-dropdown__content {
+	position: absolute; top: calc(100% + 6px); left: 0; z-index: 20; box-sizing: border-box; width: 100%; margin: 0;
+	border-radius: 0; background: #fff; box-shadow: var(--wp--preset--shadow--lp-hard-small);
+}
+
+/* ==== Agenda op smaller scherm =================================================================
+   The Events Calendar verstopt het zoekveld daar achter een vergrootglas en maakt van Lijst / Maand
+   een icoontje. Hier blijven het zoekveld en de knoppen gewoon zichtbaar, net als op breed scherm. */
+.tribe-events-view:not(.tribe-common--breakpoint-medium) .tribe-events-header { flex-direction: row; }
+.tribe-events-view:not(.tribe-common--breakpoint-medium) .tribe-events-header__events-bar { flex: 0 0 100%; box-sizing: border-box; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 1.5rem; padding: 10px; }
+.tribe-events-view:not(.tribe-common--breakpoint-medium) .tribe-events-c-events-bar__search-button,
+.tribe-events-view:not(.tribe-common--breakpoint-medium) .tribe-events-c-view-selector__button { display: none !important; }
+.tribe-events-view:not(.tribe-common--breakpoint-medium) .tribe-events-c-events-bar__search-container {
+	display: block !important; position: static; flex: 999 1 340px; min-width: 0; padding: 0; z-index: auto;
+}
+.tribe-events-view:not(.tribe-common--breakpoint-medium) .tribe-events-c-events-bar__search,
+.tribe-events-view:not(.tribe-common--breakpoint-medium) .tribe-events-c-search__input-control { width: 100%; margin: 0; }
+.tribe-events-view:not(.tribe-common--breakpoint-medium) .tribe-events-c-search { flex-wrap: wrap; gap: 10px; padding: 0; }
+.tribe-events-view:not(.tribe-common--breakpoint-medium) .tribe-events-c-search__input-group { flex: 999 1 170px; min-width: 0; }
+.tribe-events-view:not(.tribe-common--breakpoint-medium) .tribe-events-c-search__input { box-sizing: border-box; width: 100%; height: 40px; padding: 0 38px 0 12px !important; }
+.tribe-events-view:not(.tribe-common--breakpoint-medium) .tribe-events-c-search__input-control-icon-svg { right: 14px; }
+.tribe-events-view:not(.tribe-common--breakpoint-medium) .tribe-events-c-search .tribe-common-c-btn.tribe-events-c-search__button { flex: 1 0 auto; width: auto; }
+.tribe-events-view:not(.tribe-common--breakpoint-medium) .tribe-events-c-events-bar__views { flex: 1 0 auto; padding: 0 !important; border: 0 !important; }
+.tribe-events-view:not(.tribe-common--breakpoint-medium) .tribe-events-c-view-selector { width: 100%; }
+.tribe-events-view:not(.tribe-common--breakpoint-medium) .tribe-events-c-view-selector__content {
+	display: block !important; position: static; transform: none; padding: 0; border: 0; box-shadow: none; background: none;
+}
+.tribe-events-view:not(.tribe-common--breakpoint-medium) .tribe-events-c-view-selector__list-item { display: block !important; flex: 1 1 0; }
+.tribe-events-view:not(.tribe-common--breakpoint-medium) .tribe-events-c-view-selector__list-item-link { justify-content: center; box-sizing: border-box; width: 100%; }
+.tribe-events-view:not(.tribe-common--breakpoint-medium) .tribe-events-c-view-selector__list-item-text { flex: none; }
+
+/* Tablet: foto naast de tekst in plaats van over de volle breedte erboven */
+@media (min-width: 600px) {
+	.tribe-events-view:not(.tribe-common--breakpoint-medium) .tribe-events-calendar-list__event:has(.tribe-events-calendar-list__event-featured-image-wrapper) {
+		display: grid; grid-template-columns: minmax(0, 1fr) 240px; column-gap: 24px; align-items: start;
+	}
+	.tribe-events-view:not(.tribe-common--breakpoint-medium) .tribe-events-calendar-list__event-featured-image-wrapper { grid-column: 2; grid-row: 1; margin: 0; padding: 0; width: auto; }
+	.tribe-events-view:not(.tribe-common--breakpoint-medium) .tribe-events-calendar-list__event-details { grid-column: 1; grid-row: 1; width: auto; }
 }
